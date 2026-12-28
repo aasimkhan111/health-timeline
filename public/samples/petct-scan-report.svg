@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#2563eb" />
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="bold">NUCLEAR MEDICINE &amp; MOLECULAR IMAGING CENTRE</text>
+  <text x="40" y="82" fill="#bfdbfe" font-size="13">WHOLE BODY 18F-FDG PET-CT (TIME-OF-FLIGHT 128 SLICE SCANNER)</text>
+  <text x="760" y="52" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">PET SCAN: PET-2025-4412</text>
+  <text x="760" y="82" fill="#dbeafe" font-size="13" text-anchor="end">DATE: 13-APR-2025 (Day 92)</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="140" width="720" height="95" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="170" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="170" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="440" y="170" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="170" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="198" fill="#475569" font-size="13">Radiotracer &amp; Dose:</text>
+  <text x="190" y="198" fill="#0f172a" font-size="13">18F-FDG 6.8 mCi (Blood Glucose: 114 mg/dL)</text>
+  <text x="440" y="198" fill="#475569" font-size="13">Scan Range:</text>
+  <text x="530" y="198" fill="#0f172a" font-size="13">Vertex to Mid-Thigh</text>
+
+  <text x="60" y="222" fill="#475569" font-size="13">Nuclear Physician:</text>
+  <text x="180" y="222" fill="#0f172a" font-size="13">Dr. Harshvardhan Joshi (MD, DRM)</text>
+  <text x="440" y="222" fill="#475569" font-size="13">Indication:</text>
+  <text x="520" y="222" fill="#0f172a" font-size="13">Mid-treatment Response Evaluation</text>
+
+  <!-- PET Findings Box -->
+  <rect x="40" y="255" width="720" height="135" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="60" y="285" fill="#1e40af" font-size="15" font-weight="bold">IMPRESSION &amp; METABOLIC RESPONSE SUMMARY:</text>
+  <text x="60" y="315" fill="#0f172a" font-size="16" font-weight="bold">EXCELLENT PARTIAL METABOLIC RESPONSE TO NEOADJUVANT CHEMOTHERAPY</text>
+  <text x="60" y="342" fill="#334155" font-size="13">1. Right Breast Lesion: Marked decrease in size and metabolic activity (SUVmax reduced from 9.8 to 2.4).</text>
+  <text x="60" y="365" fill="#334155" font-size="13">2. Right Axillary Lymph Nodes: Resolution of previously enlarged Level I/II lymph nodes. No FDG avid nodes.</text>
+  <text x="60" y="385" fill="#15803d" font-size="12" font-weight="600">3. Distant Metastases: No FDG avid bone, pulmonary, or visceral lesions identified.</text>
+
+  <!-- Anatomical Breakdown -->
+  <rect x="40" y="410" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="433" fill="#2563eb" font-size="14" font-weight="bold">REGION-WISE DETAILED METABOLIC REPORT</text>
+
+  <text x="50" y="470" fill="#64748b" font-size="12" font-weight="bold">ANATOMICAL REGION</text>
+  <text x="280" y="470" fill="#64748b" font-size="12" font-weight="bold">PREVIOUS SUVmax</text>
+  <text x="440" y="470" fill="#64748b" font-size="12" font-weight="bold">CURRENT SUVmax</text>
+  <text x="610" y="470" fill="#64748b" font-size="12" font-weight="bold">RESPONSE STATUS</text>
+  <line x1="40" y1="480" x2="760" y2="480" stroke="#cbd5e1" stroke-width="1" />
+
+  <text x="50" y="510" fill="#0f172a" font-size="14" font-weight="bold">Right Breast (UOQ Mass)</text>
+  <text x="280" y="510" fill="#b91c1c" font-size="14">SUVmax 9.8</text>
+  <text x="440" y="510" fill="#15803d" font-size="14" font-weight="bold">SUVmax 2.4</text>
+  <text x="610" y="510" fill="#15803d" font-size="13" font-weight="bold">Partial Response (-75%)</text>
+  <line x1="40" y1="525" x2="760" y2="525" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="550" fill="#0f172a" font-size="14" font-weight="bold">Right Axillary Nodes</text>
+  <text x="280" y="550" fill="#b91c1c" font-size="14">SUVmax 6.2</text>
+  <text x="440" y="550" fill="#15803d" font-size="14" font-weight="bold">SUVmax 1.5 (Physio)</text>
+  <text x="610" y="550" fill="#15803d" font-size="13" font-weight="bold">Complete Resolution</text>
+  <line x1="40" y1="565" x2="760" y2="565" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="590" fill="#0f172a" font-size="14" font-weight="bold">Liver &amp; Abdomen</text>
+  <text x="280" y="590" fill="#0f172a" font-size="14">SUVmax 2.0</text>
+  <text x="440" y="590" fill="#0f172a" font-size="14">SUVmax 2.1</text>
+  <text x="610" y="590" fill="#0f172a" font-size="13">Normal (No Metastasis)</text>
+  <line x1="40" y1="605" x2="760" y2="605" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="630" fill="#0f172a" font-size="14" font-weight="bold">Skeletal System / Spine</text>
+  <text x="280" y="630" fill="#0f172a" font-size="14">No lytic focus</text>
+  <text x="440" y="630" fill="#0f172a" font-size="14">No lytic focus</text>
+  <text x="610" y="630" fill="#0f172a" font-size="13">No bony metastasis</text>
+  <line x1="40" y1="645" x2="760" y2="645" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="40" y="670" width="720" height="90" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="698" fill="#0f172a" font-size="14" font-weight="bold">RECOMMENDATION / PLAN:</text>
+  <text x="60" y="723" fill="#475569" font-size="13">Complete remaining cycles of targeted therapy. Consider surgical evaluation post completion.</text>
+
+  <!-- Signatures -->
+  <line x1="40" y1="960" x2="760" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="990" fill="#0f172a" font-size="13" font-weight="bold">Dr. Harshvardhan Joshi, MD</text>
+  <text x="60" y="1010" fill="#64748b" font-size="12">Consultant Nuclear Medicine Physician</text>
+  <text x="740" y="990" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">Dr. S. R. Venkat, DRM</text>
+  <text x="740" y="1010" fill="#64748b" font-size="12" text-anchor="end">Director of Molecular Imaging</text>
+</svg>

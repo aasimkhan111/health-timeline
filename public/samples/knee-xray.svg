@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="110" fill="#334155" />
+  <text x="40" y="50" fill="#ffffff" font-size="26" font-weight="bold">CITY ORTHOPAEDIC &amp; IMAGING CENTRE</text>
+  <text x="40" y="75" fill="#94a3b8" font-size="14">DIGITAL RADIOGRAPHY (DR) &amp; JOINT CLINIC</text>
+  <text x="760" y="50" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">REF: XR-2024-3891</text>
+  <text x="760" y="75" fill="#cbd5e1" font-size="13" text-anchor="end">DATE: 22-MAY-2024</text>
+
+  <!-- Patient Box -->
+  <rect x="40" y="130" width="720" height="80" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="160" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="160" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="420" y="160" fill="#475569" font-size="13">Age / Sex:</text>
+  <text x="500" y="160" fill="#0f172a" font-size="14" font-weight="bold">58 Y / F</text>
+  <text x="60" y="190" fill="#475569" font-size="13">Referred By:</text>
+  <text x="160" y="190" fill="#0f172a" font-size="14">Dr. K. S. Gill (MS Ortho)</text>
+  <text x="420" y="190" fill="#475569" font-size="13">Part Examined:</text>
+  <text x="530" y="190" fill="#0f172a" font-size="13">Both Knees (AP &amp; Lateral Standing)</text>
+
+  <!-- Title -->
+  <rect x="40" y="230" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="253" fill="#334155" font-size="15" font-weight="bold">DIGITAL X-RAY: BILATERAL KNEES (WEIGHT BEARING)</text>
+
+  <!-- Report Observations -->
+  <text x="60" y="300" fill="#0f172a" font-size="14" font-weight="bold">OBSERVATIONS &amp; RADIOGRAPHIC FINDINGS:</text>
+  
+  <text x="60" y="340" fill="#334155" font-size="14">• Mild to moderate narrowing of medial joint compartments noted in both knees (Right &gt; Left).</text>
+  <text x="60" y="375" fill="#334155" font-size="14">• Marginal osteophytic lipping seen along the articular margins of medial femoral and tibial condyles.</text>
+  <text x="60" y="410" fill="#334155" font-size="14">• Subchondral sclerosis seen in medial tibial plateau.</text>
+  <text x="60" y="445" fill="#334155" font-size="14">• Lateral joint spaces and patellofemoral joints are relatively preserved.</text>
+  <text x="60" y="480" fill="#334155" font-size="14">• No loose intra-articular bodies or fractures noted.</text>
+  <text x="60" y="515" fill="#334155" font-size="14">• Surrounding soft tissue shadows appear normal.</text>
+
+  <!-- Impression -->
+  <rect x="40" y="560" width="720" height="110" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+  <text x="60" y="595" fill="#991b1b" font-size="15" font-weight="bold">RADIOLOGICAL IMPRESSION:</text>
+  <text x="60" y="625" fill="#7f1d1d" font-size="14" font-weight="bold">• Features are consistent with Bilateral Primary Osteoarthritis Knee (Grade II Kellgren-Lawrence).</text>
+  <text x="60" y="650" fill="#7f1d1d" font-size="13">• Right knee joint shows slightly greater medial compartment joint space narrowing than left.</text>
+
+  <!-- Advice -->
+  <rect x="40" y="690" width="720" height="90" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+  <text x="60" y="720" fill="#1e293b" font-size="13" font-weight="bold">ORTHOPAEDIC REHABILITATION SUGGESTIONS:</text>
+  <text x="60" y="745" fill="#475569" font-size="13">• Quadriceps strengthening exercises, avoid cross-legged sitting and deep squatting.</text>
+  <text x="60" y="765" fill="#475569" font-size="13">• Short course of NSAIDs on SOS pain basis with calcium/vit D supplementation.</text>
+
+  <!-- Footer -->
+  <line x1="40" y1="910" x2="760" y2="910" stroke="#e2e8f0" stroke-width="1" />
+  <text x="60" y="945" fill="#64748b" font-size="12">Dr. H. C. Rawat (MD, DMRD, Consultant Radiologist)</text>
+  <text x="740" y="945" fill="#64748b" font-size="12" text-anchor="end">City Ortho &amp; Scan Lab</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#e11d48" />
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="bold">NEURO-RADIOLOGY &amp; ADVANCED MRI SERVICES</text>
+  <text x="40" y="82" fill="#fecdd3" font-size="13">3-TESLA CONTRAST ENHANCED BRAIN MRI (VOLUMETRIC T1+C, T2/FLAIR, DWI/ADC)</text>
+  <text x="760" y="52" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">MRI NO: MRI-2025-7822</text>
+  <text x="760" y="82" fill="#ffe4e6" font-size="13" text-anchor="end">DATE: 15-DEC-2025 (Day 708)</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="140" width="720" height="95" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="170" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="170" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="440" y="170" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="170" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="198" fill="#475569" font-size="13">Clinical Symptoms:</text>
+  <text x="180" y="198" fill="#0f172a" font-size="13">Headache, intermittent dizziness, surveillance MRI at 2 years</text>
+  <text x="440" y="198" fill="#475569" font-size="13">Coil / Scanner:</text>
+  <text x="540" y="198" fill="#0f172a" font-size="13">Siemens 3T MAGNETOM</text>
+
+  <text x="60" y="222" fill="#475569" font-size="13">Neuro-Radiologist:</text>
+  <text x="180" y="222" fill="#0f172a" font-size="13">Dr. T. S. Ahluwalia (MD, DM Neuro-imaging)</text>
+  <text x="440" y="222" fill="#475569" font-size="13">Contrast:</text>
+  <text x="500" y="222" fill="#0f172a" font-size="13">15 ml Gadobutrol (Gadovist)</text>
+
+  <!-- Impression Box -->
+  <rect x="40" y="255" width="720" height="135" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5" />
+  <text x="60" y="285" fill="#9f1239" font-size="15" font-weight="bold">CRITICAL MRI FINDINGS &amp; IMPRESSION:</text>
+  <text x="60" y="315" fill="#0f172a" font-size="16" font-weight="bold">INTRACRANIAL PROGRESSION WITH PERI-LESIONAL VASOGENIC EDEMA</text>
+  <text x="60" y="342" fill="#334155" font-size="13">1. Right Frontal Lobe: Interval increase in size of nodular ring-enhancing lesion (now 18 x 16 mm vs 9 mm previously).</text>
+  <text x="60" y="365" fill="#334155" font-size="13">2. Left Cerebellar Hemisphere: New 6 mm enhancing punctate metastasis with surrounding FLAIR hyperintensity.</text>
+  <text x="60" y="385" fill="#e11d48" font-size="12" font-weight="700">3. Significant perilesional vasogenic edema with 3 mm midline shift. No hydrocephalus.</text>
+
+  <!-- Detailed Table -->
+  <rect x="40" y="410" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="433" fill="#e11d48" font-size="14" font-weight="bold">VOLUMETRIC LESION COMPARISON</text>
+
+  <text x="50" y="470" fill="#64748b" font-size="12" font-weight="bold">ANATOMICAL LOCATION</text>
+  <text x="280" y="470" fill="#64748b" font-size="12" font-weight="bold">PREVIOUS SIZE</text>
+  <text x="440" y="470" fill="#64748b" font-size="12" font-weight="bold">CURRENT SIZE</text>
+  <text x="610" y="470" fill="#64748b" font-size="12" font-weight="bold">STATUS</text>
+  <line x1="40" y1="480" x2="760" y2="480" stroke="#cbd5e1" stroke-width="1" />
+
+  <text x="50" y="510" fill="#0f172a" font-size="14" font-weight="bold">Right Frontal Subcortical</text>
+  <text x="280" y="510" fill="#0f172a" font-size="14">9 x 7 mm</text>
+  <text x="440" y="510" fill="#b91c1c" font-size="14" font-weight="bold">18 x 16 mm</text>
+  <text x="610" y="510" fill="#b91c1c" font-size="13" font-weight="bold">Progression</text>
+  <line x1="40" y1="525" x2="760" y2="525" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="550" fill="#0f172a" font-size="14" font-weight="bold">Left Cerebellum</text>
+  <text x="280" y="550" fill="#15803d" font-size="14">Not Seen</text>
+  <text x="440" y="550" fill="#b91c1c" font-size="14" font-weight="bold">6 x 5 mm</text>
+  <text x="610" y="550" fill="#b91c1c" font-size="13" font-weight="bold">New Lesion</text>
+  <line x1="40" y1="565" x2="760" y2="565" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="590" fill="#0f172a" font-size="14" font-weight="bold">Vasogenic Edema (FLAIR)</text>
+  <text x="280" y="590" fill="#0f172a" font-size="14">Mild</text>
+  <text x="440" y="590" fill="#b91c1c" font-size="14" font-weight="bold">Moderate-Severe</text>
+  <text x="610" y="590" fill="#b91c1c" font-size="13" font-weight="bold">Midline Shift 3mm</text>
+  <line x1="40" y1="605" x2="760" y2="605" stroke="#f1f5f9" stroke-width="1" />
+
+  <rect x="40" y="635" width="720" height="90" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="663" fill="#0f172a" font-size="14" font-weight="bold">IMMEDIATE RECOMMENDATION:</text>
+  <text x="60" y="688" fill="#b91c1c" font-size="13" font-weight="600">1. Start Tab Dexamethasone 4mg TID with gastroprotection (Pantoprazole) for cerebral edema control.</text>
+  <text x="60" y="710" fill="#0f172a" font-size="13">2. Urgent Tumor Board review for CNS-penetrating HER2-targeted therapy (Tucatinib + Capecitabine + Trastuzumab).</text>
+
+  <!-- Signatures -->
+  <line x1="40" y1="960" x2="760" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="990" fill="#0f172a" font-size="13" font-weight="bold">Dr. T. S. Ahluwalia, MD, DM</text>
+  <text x="60" y="1010" fill="#64748b" font-size="12">Senior Consultant Neuro-Radiologist</text>
+  <text x="740" y="990" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">Dr. Meera Nambiar, DM</text>
+  <text x="740" y="1010" fill="#64748b" font-size="12" text-anchor="end">Medical Oncologist</text>
+</svg>

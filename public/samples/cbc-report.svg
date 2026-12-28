@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#0f766e" />
+  <text x="40" y="55" fill="#ffffff" font-size="28" font-weight="bold">METROPOLIS DIAGNOSTIC CARE</text>
+  <text x="40" y="85" fill="#99f6e4" font-size="14">NABL & CAP ACCREDITED CLINICAL LABORATORY | 24x7 EMERGENCY TESTING</text>
+  <text x="760" y="55" fill="#ffffff" font-size="16" text-anchor="end" font-weight="bold">REPORT ID: LAB-2024-98412</text>
+  <text x="760" y="85" fill="#e6fffa" font-size="13" text-anchor="end">DATE: 14-OCT-2024</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="145" width="720" height="100" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="175" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="175" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi (Mother)</text>
+  <text x="440" y="175" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="175" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="205" fill="#475569" font-size="13">Referred By:</text>
+  <text x="160" y="205" fill="#0f172a" font-size="14">Dr. Rajesh Sharma (MD, Med)</text>
+  <text x="440" y="205" fill="#475569" font-size="13">Sample Collected:</text>
+  <text x="560" y="205" fill="#0f172a" font-size="13">14-Oct-2024 07:45 AM</text>
+
+  <text x="60" y="230" fill="#475569" font-size="13">Sample Type:</text>
+  <text x="160" y="230" fill="#0f172a" font-size="13">Whole Blood (EDTA) & Fluoride</text>
+  <text x="440" y="230" fill="#475569" font-size="13">Status:</text>
+  <text x="500" y="230" fill="#15803d" font-size="13" font-weight="bold">VERIFIED FINAL REPORT</text>
+
+  <!-- Section 1: Glycemic Profile -->
+  <rect x="40" y="270" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="293" fill="#0f766e" font-size="15" font-weight="bold">GLYCEMIC & DIABETIC PROFILE</text>
+
+  <!-- Table Headers -->
+  <text x="50" y="330" fill="#64748b" font-size="12" font-weight="bold">TEST INVESTIGATION</text>
+  <text x="330" y="330" fill="#64748b" font-size="12" font-weight="bold">OBSERVED VALUE</text>
+  <text x="470" y="330" fill="#64748b" font-size="12" font-weight="bold">UNIT</text>
+  <text x="600" y="330" fill="#64748b" font-size="12" font-weight="bold">REFERENCE RANGE</text>
+  <line x1="40" y1="340" x2="760" y2="340" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Glycemic rows -->
+  <text x="50" y="370" fill="#1e293b" font-size="14">Fasting Blood Glucose (FBS)</text>
+  <text x="330" y="370" fill="#b91c1c" font-size="14" font-weight="bold">122.0 (High)</text>
+  <text x="470" y="370" fill="#475569" font-size="13">mg/dL</text>
+  <text x="600" y="370" fill="#475569" font-size="13">70.0 - 100.0</text>
+  <line x1="40" y1="385" x2="760" y2="385" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="415" fill="#1e293b" font-size="14">HbA1c (Glycated Hemoglobin)</text>
+  <text x="330" y="415" fill="#b91c1c" font-size="14" font-weight="bold">6.8 % (Elevated)</text>
+  <text x="470" y="415" fill="#475569" font-size="13">%</text>
+  <text x="600" y="415" fill="#475569" font-size="13">&lt; 5.7 (Good Control &lt; 7.0)</text>
+  <line x1="40" y1="430" x2="760" y2="430" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="460" fill="#1e293b" font-size="14">Estimated Average Glucose (eAG)</text>
+  <text x="330" y="460" fill="#1e293b" font-size="14">148.5</text>
+  <text x="470" y="460" fill="#475569" font-size="13">mg/dL</text>
+  <text x="600" y="460" fill="#475569" font-size="13">90 - 150</text>
+
+  <!-- Section 2: Complete Hemogram -->
+  <rect x="40" y="495" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="518" fill="#0f766e" font-size="15" font-weight="bold">COMPLETE BLOOD COUNT (CBC - HEMOGRAM)</text>
+
+  <text x="50" y="555" fill="#1e293b" font-size="14">Hemoglobin (Hb)</text>
+  <text x="330" y="555" fill="#1e293b" font-size="14" font-weight="bold">11.6</text>
+  <text x="470" y="555" fill="#475569" font-size="13">g/dL</text>
+  <text x="600" y="555" fill="#475569" font-size="13">11.5 - 15.0 (Borderline)</text>
+  <line x1="40" y1="570" x2="760" y2="570" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="600" fill="#1e293b" font-size="14">Total Leukocyte Count (TLC)</text>
+  <text x="330" y="600" fill="#1e293b" font-size="14">7,200</text>
+  <text x="470" y="600" fill="#475569" font-size="13">/cumm</text>
+  <text x="600" y="600" fill="#475569" font-size="13">4,000 - 11,000</text>
+  <line x1="40" y1="615" x2="760" y2="615" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="645" fill="#1e293b" font-size="14">Platelet Count</text>
+  <text x="330" y="645" fill="#1e293b" font-size="14">2.45</text>
+  <text x="470" y="645" fill="#475569" font-size="13">Lakh/cumm</text>
+  <text x="600" y="645" fill="#475569" font-size="13">1.50 - 4.50</text>
+  <line x1="40" y1="660" x2="760" y2="660" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="690" fill="#1e293b" font-size="14">ESR (Westergren)</text>
+  <text x="330" y="690" fill="#1e293b" font-size="14">18</text>
+  <text x="470" y="690" fill="#475569" font-size="13">mm/1st hr</text>
+  <text x="600" y="690" fill="#475569" font-size="13">0 - 20</text>
+
+  <!-- Section 3: Kidney & Lipid Highlights -->
+  <rect x="40" y="725" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="748" fill="#0f766e" font-size="15" font-weight="bold">RENAL FUNCTION & LIPID SUMMARY</text>
+
+  <text x="50" y="785" fill="#1e293b" font-size="14">Serum Creatinine</text>
+  <text x="330" y="785" fill="#1e293b" font-size="14" font-weight="bold">0.82</text>
+  <text x="470" y="785" fill="#475569" font-size="13">mg/dL</text>
+  <text x="600" y="785" fill="#475569" font-size="13">0.6 - 1.1 (Normal)</text>
+  <line x1="40" y1="800" x2="760" y2="800" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="830" fill="#1e293b" font-size="14">Blood Urea Nitrogen (BUN)</text>
+  <text x="330" y="830" fill="#1e293b" font-size="14">14.2</text>
+  <text x="470" y="830" fill="#475569" font-size="13">mg/dL</text>
+  <text x="600" y="830" fill="#475569" font-size="13">7.0 - 20.0</text>
+  <line x1="40" y1="845" x2="760" y2="845" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="875" fill="#1e293b" font-size="14">Total Cholesterol</text>
+  <text x="330" y="875" fill="#b91c1c" font-size="14" font-weight="bold">208 (Borderline)</text>
+  <text x="470" y="875" fill="#475569" font-size="13">mg/dL</text>
+  <text x="600" y="875" fill="#475569" font-size="13">&lt; 200</text>
+
+  <!-- Doctor Remarks / Impressions -->
+  <rect x="40" y="915" width="720" height="90" rx="6" fill="#fefce8" stroke="#fef08a" stroke-width="1" />
+  <text x="60" y="940" fill="#854d0e" font-size="13" font-weight="bold">PATHOLOGIST CLINICAL INTERPRETATION:</text>
+  <text x="60" y="965" fill="#713f12" font-size="13">• Mild hyperglycemia noted. HbA1c at 6.8% indicates fair to moderate glycemic control.</text>
+  <text x="60" y="985" fill="#713f12" font-size="13">• Normal Renal Function Parameters (Creatinine 0.82 mg/dL). TLC & Platelet within limits.</text>
+
+  <!-- Footer Signatures -->
+  <line x1="40" y1="1030" x2="760" y2="1030" stroke="#e2e8f0" stroke-width="1" />
+  <text x="60" y="1060" fill="#64748b" font-size="12">Verified by: Dr. Anjali Mehta (MD, Pathology)</text>
+  <text x="740" y="1060" fill="#64748b" font-size="12" text-anchor="end">Metropolis Healthcare - Electronic Signed Copy</text>
+</svg>

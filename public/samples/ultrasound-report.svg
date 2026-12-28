@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#1e3a8a" />
+  <text x="40" y="55" fill="#ffffff" font-size="28" font-weight="bold">APOLLO RADIOLOGY & IMAGING CENTRE</text>
+  <text x="40" y="85" fill="#bfdbfe" font-size="14">HIGH RESOLUTION COLOR DOPPLER & ULTRASONOGRAPHY DEPARTMENT</text>
+  <text x="760" y="55" fill="#ffffff" font-size="16" text-anchor="end" font-weight="bold">RAD ID: USG-2024-5519</text>
+  <text x="760" y="85" fill="#dbeafe" font-size="13" text-anchor="end">DATE: 08-AUG-2024</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="145" width="720" height="100" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="175" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="175" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi (Mother)</text>
+  <text x="440" y="175" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="175" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="205" fill="#475569" font-size="13">Referred By:</text>
+  <text x="160" y="205" fill="#0f172a" font-size="14">Dr. Vandana Saxena (Gastroenterology)</text>
+  <text x="440" y="205" fill="#475569" font-size="13">Clinical Indication:</text>
+  <text x="560" y="205" fill="#0f172a" font-size="13">Dyspepsia, mild epigastric discomfort</text>
+
+  <text x="60" y="230" fill="#475569" font-size="13">Investigation:</text>
+  <text x="160" y="230" fill="#1e3a8a" font-size="13" font-weight="bold">ULTRASOUND WHOLE ABDOMEN & PELVIS</text>
+  <text x="440" y="230" fill="#475569" font-size="13">Machine:</text>
+  <text x="510" y="230" fill="#0f172a" font-size="13">GE Voluson E10 Multi-probe 3.5MHz</text>
+
+  <!-- Section: Organ Findings -->
+  <rect x="40" y="265" width="720" height="35" fill="#eff6ff" />
+  <text x="50" y="288" fill="#1e3a8a" font-size="15" font-weight="bold">DETAILED ULTRASONOGRAPHIC OBSERVATIONS</text>
+
+  <!-- Findings list -->
+  <text x="60" y="330" fill="#0f172a" font-size="14" font-weight="bold">LIVER:</text>
+  <text x="160" y="330" fill="#334155" font-size="14">Normal in size (13.8 cm). Diffuse mild increase in echogenicity noted. Grade I Fatty Infiltration.</text>
+  <text x="160" y="350" fill="#334155" font-size="13">No focal space occupying lesion (SOL), cyst or mass identified. Intrahepatic biliary radicals (IHBR) normal.</text>
+  <line x1="60" y1="365" x2="740" y2="365" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="395" fill="#0f172a" font-size="14" font-weight="bold">GALLBLADDER:</text>
+  <text x="180" y="395" fill="#334155" font-size="14">Well distended. Lumen is completely clear of calculus/stones or sludge.</text>
+  <text x="180" y="415" fill="#334155" font-size="13">Wall thickness is 2.3 mm (Normal &lt; 3mm). No pericholecystic fluid.</text>
+  <line x1="60" y1="430" x2="740" y2="430" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="460" fill="#0f172a" font-size="14" font-weight="bold">PANCREAS:</text>
+  <text x="180" y="460" fill="#334155" font-size="14">Head, body and visible tail appear normal in size, shape and echo-texture. Main duct not dilated.</text>
+  <line x1="60" y1="480" x2="740" y2="480" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="510" fill="#0f172a" font-size="14" font-weight="bold">SPLEEN:</text>
+  <text x="180" y="510" fill="#334155" font-size="14">Normal in size (9.2 cm) with homogeneous echotexture. No splenomegaly.</text>
+  <line x1="60" y1="530" x2="740" y2="530" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="560" fill="#0f172a" font-size="14" font-weight="bold">KIDNEYS:</text>
+  <text x="180" y="560" fill="#334155" font-size="14">Both kidneys are normal in size, position and shape with good corticomedullary differentiation.</text>
+  <text x="180" y="580" fill="#334155" font-size="13">Right kidney measures 9.8 cm, Left kidney measures 10.1 cm. No calculus (stones) or hydronephrosis.</text>
+  <line x1="60" y1="595" x2="740" y2="595" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="625" fill="#0f172a" font-size="14" font-weight="bold">URINARY BLADDER:</text>
+  <text x="210" y="625" fill="#334155" font-size="14">Adequately filled. Walls smooth and regular. No intraluminal mass or calculus.</text>
+  <line x1="60" y1="645" x2="740" y2="645" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="675" fill="#0f172a" font-size="14" font-weight="bold">UTERUS &amp; ADNEXA:</text>
+  <text x="210" y="675" fill="#334155" font-size="14">Anteverted, post-menopausal appearance. Normal myometrial echoes. No adnexal masses.</text>
+  <line x1="60" y1="695" x2="740" y2="695" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="60" y="725" fill="#0f172a" font-size="14" font-weight="bold">RETROPERITONEUM:</text>
+  <text x="210" y="725" fill="#334155" font-size="14">No ascites or significant retroperitoneal or mesenteric lymphadenopathy.</text>
+
+  <!-- IMPRESSION BOX -->
+  <rect x="40" y="780" width="720" height="150" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+  <text x="60" y="815" fill="#166534" font-size="16" font-weight="bold">IMPRESSION / RADIOLOGICAL SUMMARY:</text>
+  <text x="60" y="845" fill="#14532d" font-size="14" font-weight="bold">1. MILD HEPATOMEGALY WITH GRADE-I FATTY LIVER INFILTRATION.</text>
+  <text x="60" y="870" fill="#14532d" font-size="14">2. NO EVIDENCE OF CHOLELITHIASIS (GALLSTONES) OR RENAL CALCULI.</text>
+  <text x="60" y="895" fill="#14532d" font-size="14">3. REST OF THE VISUALIZED ABDOMINAL &amp; PELVIC VISCERA WITHIN NORMAL LIMITS.</text>
+
+  <rect x="60" y="945" width="400" height="30" fill="#e0f2fe" rx="4" />
+  <text x="70" y="965" fill="#0369a1" font-size="12" font-weight="bold">ADVICE: Lifestyle modification, low oil/carb diet &amp; periodic LFT followup.</text>
+
+  <!-- Footer Signatures -->
+  <line x1="40" y1="1020" x2="760" y2="1020" stroke="#e2e8f0" stroke-width="1" />
+  <text x="60" y="1055" fill="#64748b" font-size="12">Consultant Radiologist: Dr. Naveen Kapoor (MD, Radiodiagnosis)</text>
+  <text x="740" y="1055" fill="#64748b" font-size="12" text-anchor="end">Apollo Hospitals Imaging Network - Digitally Authenticated</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#8b5cf6" />
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="bold">SURGICAL PATHOLOGY SLIDE &amp; BLOCK ARCHIVE</text>
+  <text x="40" y="82" fill="#ede9fe" font-size="13">SECOND OPINION REVIEW &amp; FORMALIN FIXED PARAFFIN EMBEDDED (FFPE) BLOCKS</text>
+  <text x="760" y="52" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">SPECIMEN ID: SP-2024-991</text>
+  <text x="760" y="82" fill="#f5f3ff" font-size="13" text-anchor="end">DATE: 12-DEC-2024 (Day 0)</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="140" width="720" height="95" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="170" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="170" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="440" y="170" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="170" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="198" fill="#475569" font-size="13">Specimens Received:</text>
+  <text x="200" y="198" fill="#0f172a" font-size="13">4 FFPE Paraffin Blocks (A1 to A4) + 8 Stained H&amp;E Slides</text>
+  <text x="440" y="198" fill="#475569" font-size="13">Referring Surgeon:</text>
+  <text x="560" y="198" fill="#0f172a" font-size="13">Dr. K. N. Rao, MS, MCh</text>
+
+  <text x="60" y="222" fill="#475569" font-size="13">Pathology Department:</text>
+  <text x="210" y="222" fill="#0f172a" font-size="13">Division of Breast Surgical Pathology</text>
+  <text x="440" y="222" fill="#475569" font-size="13">Archived For:</text>
+  <text x="530" y="222" fill="#8b5cf6" font-size="13" font-weight="bold">NGS &amp; Molecular Study</text>
+
+  <!-- Specimen Review Summary -->
+  <rect x="40" y="255" width="720" height="120" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5" />
+  <text x="60" y="285" fill="#5b21b6" font-size="15" font-weight="bold">SLIDE &amp; BLOCK HISTOPATHOLOGICAL REVIEW:</text>
+  <text x="60" y="315" fill="#0f172a" font-size="16" font-weight="bold">REPRESENTATIVE CORES WITH HIGH TUMOR CELLULARITY (&gt; 65%)</text>
+  <text x="60" y="342" fill="#334155" font-size="13">Core biopsies confirm Grade 2 Invasive Carcinoma of No Special Type (NST). Blocks A1 and A2 contain adequate tumor cellularity for NGS genomic panel.</text>
+  <text x="60" y="362" fill="#6d28d9" font-size="12" font-weight="600">Blocks preserved in climate controlled archive at 20°C for future companion diagnostic / clinical trials.</text>
+
+  <!-- Slide Manifest Table -->
+  <rect x="40" y="395" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="418" fill="#8b5cf6" font-size="14" font-weight="bold">ARCHIVE MANIFEST &amp; QUALITY CONTROL</text>
+
+  <text x="50" y="455" fill="#64748b" font-size="12" font-weight="bold">BLOCK / SLIDE ID</text>
+  <text x="220" y="455" fill="#64748b" font-size="12" font-weight="bold">STAIN / MODALITY</text>
+  <text x="440" y="455" fill="#64748b" font-size="12" font-weight="bold">TUMOR CONTENT</text>
+  <text x="630" y="455" fill="#64748b" font-size="12" font-weight="bold">STORAGE STATUS</text>
+  <line x1="40" y1="465" x2="760" y2="465" stroke="#cbd5e1" stroke-width="1" />
+
+  <text x="50" y="495" fill="#0f172a" font-size="14" font-weight="bold">Block A1 (FFPE)</text>
+  <text x="220" y="495" fill="#0f172a" font-size="13">H&amp;E Core Section</text>
+  <text x="440" y="495" fill="#0f172a" font-size="13">70% Tumor</text>
+  <text x="630" y="495" fill="#15803d" font-size="13" font-weight="bold">Archived Securely</text>
+  <line x1="40" y1="510" x2="760" y2="510" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="540" fill="#0f172a" font-size="14" font-weight="bold">Block A2 (FFPE)</text>
+  <text x="220" y="540" fill="#0f172a" font-size="13">IHC Control Slides</text>
+  <text x="440" y="540" fill="#0f172a" font-size="13">65% Tumor</text>
+  <text x="630" y="540" fill="#15803d" font-size="13" font-weight="bold">Archived Securely</text>
+  <line x1="40" y1="555" x2="760" y2="555" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="585" fill="#0f172a" font-size="14" font-weight="bold">Slide S1-S4</text>
+  <text x="220" y="585" fill="#0f172a" font-size="13">HER2 / ER / PR / Ki67</text>
+  <text x="440" y="585" fill="#0f172a" font-size="13">Optimal Staining</text>
+  <text x="630" y="585" fill="#15803d" font-size="13" font-weight="bold">Digitized (WSI 40x)</text>
+  <line x1="40" y1="600" x2="760" y2="600" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Signatures -->
+  <line x1="40" y1="960" x2="760" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="990" fill="#0f172a" font-size="13" font-weight="bold">Dr. K. N. Rao, MS, MCh</text>
+  <text x="60" y="1010" fill="#64748b" font-size="12">Senior Consultant Surgical Oncologist</text>
+  <text x="740" y="990" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">Dr. Ananya Roy, MD</text>
+  <text x="740" y="1010" fill="#64748b" font-size="12" text-anchor="end">Curator, Pathology Archives</text>
+</svg>

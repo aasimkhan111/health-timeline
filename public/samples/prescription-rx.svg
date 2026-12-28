@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1050" width="800" height="1050" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header with Hospital / Doctor info -->
+  <rect x="0" y="0" width="800" height="130" fill="#0369a1" />
+  <text x="50" y="50" fill="#ffffff" font-size="26" font-weight="bold">DR. RAJESH SHARMA</text>
+  <text x="50" y="75" fill="#bae6fd" font-size="14">M.D. (Internal Medicine), F.A.C.P. (Senior Consultant Physician)</text>
+  <text x="50" y="100" fill="#e0f2fe" font-size="13">Reg. No: MCI-28491 | Max Super Speciality Hospital, New Delhi</text>
+  <text x="750" y="55" fill="#ffffff" font-size="14" text-anchor="end">OPD Clinic: Mon - Sat (10am - 2pm)</text>
+  <text x="750" y="80" fill="#bae6fd" font-size="13" text-anchor="end">Contact: +91 98110-XXXXX</text>
+
+  <!-- Patient banner -->
+  <rect x="40" y="150" width="720" height="80" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="60" y="180" fill="#475569" font-size="13">Patient:</text>
+  <text x="120" y="180" fill="#0f172a" font-size="15" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="360" y="180" fill="#475569" font-size="13">Age/Sex:</text>
+  <text x="430" y="180" fill="#0f172a" font-size="14" font-weight="bold">58 / F</text>
+  <text x="540" y="180" fill="#475569" font-size="13">Date:</text>
+  <text x="585" y="180" fill="#0f172a" font-size="14" font-weight="bold">15-Oct-2024</text>
+
+  <text x="60" y="210" fill="#475569" font-size="13">Vitals:</text>
+  <text x="120" y="210" fill="#0f172a" font-size="13">BP: 130/82 mmHg | Pulse: 76 bpm | Wt: 64 kg | SpO2: 98%</text>
+  <text x="540" y="210" fill="#b91c1c" font-size="13" font-weight="bold">Allergy: Sulfa Drugs</text>
+
+  <!-- Diagnosis -->
+  <rect x="40" y="245" width="720" height="45" fill="#eff6ff" rx="4" />
+  <text x="60" y="272" fill="#1e3a8a" font-size="14" font-weight="bold">CLINICAL DIAGNOSIS:</text>
+  <text x="220" y="272" fill="#0f172a" font-size="14">Type-2 Diabetes Mellitus (Fair Control), Dyslipidemia, Mild Grade-1 Fatty Liver</text>
+
+  <!-- Rx symbol -->
+  <text x="50" y="340" fill="#0369a1" font-size="44" font-weight="bold" font-family="serif">℞</text>
+
+  <!-- Medicine table -->
+  <rect x="40" y="360" width="720" height="35" fill="#f1f5f9" />
+  <text x="55" y="382" fill="#475569" font-size="12" font-weight="bold">MEDICINE NAME &amp; STRENGTH</text>
+  <text x="340" y="382" fill="#475569" font-size="12" font-weight="bold">TIMING &amp; DOSAGE</text>
+  <text x="530" y="382" fill="#475569" font-size="12" font-weight="bold">FREQUENCY / DURATION</text>
+  <line x1="40" y1="395" x2="760" y2="395" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Med 1 -->
+  <text x="55" y="430" fill="#0f172a" font-size="15" font-weight="bold">1. Tab. Glycomet SR 500 mg</text>
+  <text x="55" y="450" fill="#64748b" font-size="12">(Metformin Hydrochloride)</text>
+  <text x="340" y="430" fill="#0f172a" font-size="14">1 Tablet After Dinner</text>
+  <text x="340" y="450" fill="#059669" font-size="12">[ 0 - 0 - 1 ] (After food)</text>
+  <text x="530" y="430" fill="#0f172a" font-size="14">Daily x 90 Days</text>
+  <line x1="40" y1="465" x2="760" y2="465" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- Med 2 -->
+  <text x="55" y="500" fill="#0f172a" font-size="15" font-weight="bold">2. Tab. Telma 40 mg</text>
+  <text x="55" y="520" fill="#64748b" font-size="12">(Telmisartan)</text>
+  <text x="340" y="500" fill="#0f172a" font-size="14">1 Tablet Morning</text>
+  <text x="340" y="520" fill="#059669" font-size="12">[ 1 - 0 - 0 ] (After breakfast)</text>
+  <text x="530" y="500" fill="#0f172a" font-size="14">Daily x 90 Days</text>
+  <line x1="40" y1="535" x2="760" y2="535" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- Med 3 -->
+  <text x="55" y="570" fill="#0f172a" font-size="15" font-weight="bold">3. Tab. Atorva 10 mg</text>
+  <text x="55" y="590" fill="#64748b" font-size="12">(Atorvastatin Calcium)</text>
+  <text x="340" y="570" fill="#0f172a" font-size="14">1 Tablet at Bedtime</text>
+  <text x="340" y="590" fill="#059669" font-size="12">[ 0 - 0 - 1 ] (Night)</text>
+  <text x="530" y="570" fill="#0f172a" font-size="14">Daily x 60 Days</text>
+  <line x1="40" y1="605" x2="760" y2="605" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- Med 4 -->
+  <text x="55" y="640" fill="#0f172a" font-size="15" font-weight="bold">4. Tab. Shelcal 500 mg</text>
+  <text x="55" y="660" fill="#64748b" font-size="12">(Calcium + Vitamin D3)</text>
+  <text x="340" y="640" fill="#0f172a" font-size="14">1 Tablet Afternoon</text>
+  <text x="340" y="660" fill="#059669" font-size="12">[ 0 - 1 - 0 ] (After lunch)</text>
+  <text x="530" y="640" fill="#0f172a" font-size="14">Daily x 30 Days</text>
+  <line x1="40" y1="675" x2="760" y2="675" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- Dietary & Lifestyle Advice -->
+  <rect x="40" y="700" width="720" height="140" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1" />
+  <text x="60" y="730" fill="#0f766e" font-size="14" font-weight="bold">DIETARY &amp; GENERAL INSTRUCTIONS:</text>
+  <text x="60" y="755" fill="#134e4a" font-size="13">• Avoid refined sugar, sweets, cold drinks &amp; excessive potato/rice. Take small frequent meals.</text>
+  <text x="60" y="780" fill="#134e4a" font-size="13">• 30 to 40 minutes brisk walking daily in morning or evening.</text>
+  <text x="60" y="805" fill="#134e4a" font-size="13">• Check Fasting &amp; Post-Prandial blood sugar once every 15 days on glucometer at home.</text>
+  <text x="60" y="825" fill="#134e4a" font-size="13">• Maintain BP log twice weekly.</text>
+
+  <!-- Follow-up -->
+  <rect x="40" y="860" width="720" height="50" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1" />
+  <text x="60" y="890" fill="#92400e" font-size="14" font-weight="bold">NEXT FOLLOW-UP / REVIEW:</text>
+  <text x="280" y="890" fill="#78350f" font-size="14">After 3 Months with repeat FBS, HbA1c &amp; Lipid Profile (Around Jan 2025)</text>
+
+  <!-- Doctor Stamp & Sign -->
+  <text x="550" y="980" fill="#0f172a" font-size="13" font-weight="bold">Dr. Rajesh Sharma</text>
+  <text x="550" y="1000" fill="#64748b" font-size="12">MD (Medicine), Senior Consultant</text>
+  <text x="550" y="1020" fill="#94a3b8" font-size="11">Max Super Speciality Hospital</text>
+</svg>

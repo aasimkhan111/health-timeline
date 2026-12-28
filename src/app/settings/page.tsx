@@ -1,0 +1,634 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { ArrowLeft, Plus, FolderPlus, Settings, Menu, Users, UserPlus, Check, Pencil, Trash2 } from 'lucide-react';
+import Sidebar from '@/components/Sidebar';
+import {
+  getHealthData,
+  getProfiles,
+  syncProfiles,
+  getActiveProfileId,
+  setActiveProfileId,
+  createProfile,
+  getLocalCategoriesForProfile,
+  syncCategoriesForProfile,
+  saveCategoriesForProfile,
+  DEFAULT_CATEGORIES,
+  ProfileSummary,
+  CategoryItem
+} from '@/lib/storage';
+import { HealthRecordStore } from '@/types';
+import { initialHealthData } from '@/data/initialData';
+
+const EMOJI_OPTIONS = ['📁', '🫀', '🧠', '🦴', '👁️', '🦷', '🩺', '🧬', '💉', '🧪'];
+
+export default function SettingsPage() {
+  const router = useRouter();
+  const [data, setData] = useState<HealthRecordStore>(initialHealthData);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [categories, setCategories] = useState<CategoryItem[]>(DEFAULT_CATEGORIES);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [editingCategoryId, setEditingCategoryId] = useState<string | null>(null);
+  const [label, setLabel] = useState('');
+  const [icon, setIcon] = useState('📁');
+
+  const [profiles, setProfiles] = useState<ProfileSummary[]>([]);
+  const [activeProfileId, setActiveProfileIdState] = useState<string>('default');
+  const [showProfileForm, setShowProfileForm] = useState(false);
+  const [profileName, setProfileName] = useState('');
+  const [profileAge, setProfileAge] = useState('30');
+  const [profileGender, setProfileGender] = useState('Female');
+  const [profileBloodGroup, setProfileBloodGroup] = useState('O+');
+
+  useEffect(() => {
+    const currentId = getActiveProfileId();
+    setProfiles(getProfiles());
+    setActiveProfileIdState(currentId);
+    setCategories(getLocalCategoriesForProfile(currentId));
+
+    async function load() {
+      const [records, syncedProfiles, syncedCats] = await Promise.all([
+        getHealthData(currentId),
+        syncProfiles(),
+        syncCategoriesForProfile(currentId)
+      ]);
+      setData(records);
+      setProfiles(syncedProfiles);
+      setCategories(syncedCats);
+    }
+    load();
+  }, []);
+
+  const persistCategories = async (updated: CategoryItem[]) => {
+    setCategories(updated);
+    await saveCategoriesForProfile(activeProfileId, updated);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = label.trim();
+    if (!trimmed) return;
+
+    let updated: CategoryItem[];
+    if (editingCategoryId) {
+      updated = categories.map((cat) =>
+        cat.id === editingCategoryId ? { ...cat, label: trimmed, icon } : cat
+      );
+      setEditingCategoryId(null);
+    } else {
+      const id = trimmed
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '') || `cat_${Date.now()}`;
+
+      const newCategory: CategoryItem = {
+        id: `${id}_${Date.now().toString().slice(-4)}`,
+        label: trimmed,
+        icon,
+        isCustom: true
+      };
+      updated = [...categories, newCategory];
+    }
+
+    await persistCategories(updated);
+    setLabel('');
+    setIcon('📁');
+    setShowAddForm(false);
+  };
+
+  const handleEditCategory = (cat: CategoryItem) => {
+    setEditingCategoryId(cat.id);
+    setLabel(cat.label);
+    setIcon(cat.icon);
+    setShowAddForm(true);
+  };
+
+  const handleDeleteCategory = async (categoryId: string) => {
+    const updated = categories.filter((cat) => cat.id !== categoryId);
+    await persistCategories(updated);
+    if (editingCategoryId === categoryId) {
+      setEditingCategoryId(null);
+      setShowAddForm(false);
+      setLabel('');
+      setIcon('📁');
+    }
+  };
+
+  const handleSwitchProfile = async (profileId: string) => {
+    setActiveProfileId(profileId);
+    setActiveProfileIdState(profileId);
+    setCategories(getLocalCategoriesForProfile(profileId));
+
+    const [records, syncedCats] = await Promise.all([
+      getHealthData(profileId),
+      syncCategoriesForProfile(profileId)
+    ]);
+    setData(records);
+    setCategories(syncedCats);
+  };
+
+  const handleCreateProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileName.trim()) return;
+    const created = await createProfile({
+      name: profileName,
+      age: parseInt(profileAge, 10) || 30,
+      gender: profileGender,
+      bloodGroup: profileBloodGroup
+    });
+    setProfiles(getProfiles());
+    await handleSwitchProfile(created.id);
+    setProfileName('');
+    setProfileAge('30');
+    setProfileGender('Female');
+    setProfileBloodGroup('O+');
+    setShowProfileForm(false);
+  };
+
+  return (
+    <div className="app-shell">
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        activeTab="timeline"
+        onSelectTab={() => router.push('/')}
+        onOpenShareModal={() => router.push('/')}
+        patient={data.patient}
+        reportsCount={data.reports.length}
+        timelineCount={data.timeline.length}
+        medicationsCount={data.medications.filter((m) => m.status === 'active').length}
+        selectedCategory="all"
+        onSelectCategory={() => router.push('/')}
+        reportCategories={categories}
+        profiles={profiles}
+        activeProfileId={activeProfileId}
+        onSwitchProfile={handleSwitchProfile}
+      />
+
+      <div className="main-content-layout">
+        <main className="app-container" style={{ flex: 1, padding: '24px 20px 60px' }}>
+          <div style={{ maxWidth: '680px', margin: '0 auto' }}>
+            {/* Top Bar */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+              <button
+                type="button"
+                className="btn-icon-only mobile-menu-btn"
+                onClick={() => setIsSidebarOpen((prev) => !prev)}
+                aria-label="Toggle menu"
+              >
+                <Menu size={20} />
+              </button>
+              <Link
+                href="/"
+                className="btn btn-secondary"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
+              >
+                <ArrowLeft size={16} />
+                <span>Back to CareTimeline</span>
+              </Link>
+            </div>
+
+            <div className="card" style={{ padding: '28px' }}>
+              {/* Page Header */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
+                <div style={{
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--bg-ice)',
+                  color: 'var(--primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}>
+                  <Settings size={20} />
+                </div>
+                <div>
+                  <h1 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
+                    Settings
+                  </h1>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: 0 }}>
+                    Manage patient profiles and report categories
+                  </p>
+                </div>
+              </div>
+
+              {/* Profiles Section */}
+              <div style={{ marginBottom: '32px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Users size={15} />
+                    PATIENT PROFILES
+                  </span>
+                  {!showProfileForm && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => setShowProfileForm(true)}
+                      style={{ padding: '8px 14px', fontSize: '0.84rem', borderRadius: 'var(--radius-sm)' }}
+                      id="settings-add-profile-btn"
+                    >
+                      <UserPlus size={16} />
+                      <span>Create Profile</span>
+                    </button>
+                  )}
+                </div>
+
+                {showProfileForm && (
+                  <form
+                    onSubmit={handleCreateProfile}
+                    style={{
+                      background: 'var(--bg-ice)',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: '16px',
+                      marginBottom: '16px'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)' }}>
+                      <UserPlus size={16} />
+                      <span>New Patient Profile</span>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
+                      <div style={{ gridColumn: '1 / -1' }}>
+                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                          Full Name
+                        </label>
+                        <input
+                          type="text"
+                          value={profileName}
+                          onChange={(e) => setProfileName(e.target.value)}
+                          placeholder="e.g. Rajesh Sharma"
+                          autoFocus
+                          required
+                          style={{
+                            width: '100%',
+                            padding: '9px 12px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-subtle)',
+                            fontSize: '0.88rem',
+                            background: '#fff'
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                          Age
+                        </label>
+                        <input
+                          type="number"
+                          value={profileAge}
+                          onChange={(e) => setProfileAge(e.target.value)}
+                          min={1}
+                          max={120}
+                          required
+                          style={{
+                            width: '100%',
+                            padding: '9px 12px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-subtle)',
+                            fontSize: '0.88rem',
+                            background: '#fff'
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                          Gender
+                        </label>
+                        <select
+                          value={profileGender}
+                          onChange={(e) => setProfileGender(e.target.value)}
+                          style={{
+                            width: '100%',
+                            padding: '9px 12px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-subtle)',
+                            fontSize: '0.88rem',
+                            background: '#fff'
+                          }}
+                        >
+                          <option value="Female">Female</option>
+                          <option value="Male">Male</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+
+                      <div style={{ gridColumn: '1 / -1' }}>
+                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                          Blood Group
+                        </label>
+                        <select
+                          value={profileBloodGroup}
+                          onChange={(e) => setProfileBloodGroup(e.target.value)}
+                          style={{
+                            width: '100%',
+                            padding: '9px 12px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-subtle)',
+                            fontSize: '0.88rem',
+                            background: '#fff'
+                          }}
+                        >
+                          {['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'].map((bg) => (
+                            <option key={bg} value={bg}>{bg}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowProfileForm(false);
+                          setProfileName('');
+                        }}
+                        style={{
+                          padding: '7px 14px',
+                          fontSize: '0.82rem',
+                          borderRadius: 'var(--radius-sm)',
+                          border: '1px solid var(--border-subtle)',
+                          background: '#fff',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        style={{ padding: '7px 16px', fontSize: '0.82rem', borderRadius: 'var(--radius-sm)' }}
+                      >
+                        Save &amp; Switch
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {profiles.map((p) => {
+                    const isActive = p.id === activeProfileId;
+                    return (
+                      <div
+                        key={p.id}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          padding: '12px 14px',
+                          borderRadius: 'var(--radius-sm)',
+                          border: isActive ? '1.5px solid var(--primary)' : '1px solid var(--border-subtle)',
+                          background: isActive ? '#eff6ff' : '#fff',
+                          fontSize: '0.9rem'
+                        }}
+                      >
+                        <div>
+                          <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{p.name}</div>
+                          <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                            {p.age}y • {p.gender} • {p.bloodGroup}
+                          </div>
+                        </div>
+                        {isActive ? (
+                          <span style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            fontSize: '0.74rem',
+                            fontWeight: 700,
+                            padding: '4px 10px',
+                            borderRadius: '999px',
+                            background: 'var(--primary)',
+                            color: '#fff'
+                          }}>
+                            <Check size={13} />
+                            Active
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleSwitchProfile(p.id)}
+                            style={{
+                              padding: '5px 12px',
+                              fontSize: '0.78rem',
+                              fontWeight: 600,
+                              borderRadius: 'var(--radius-sm)',
+                              border: '1px solid var(--border-subtle)',
+                              background: '#fff',
+                              cursor: 'pointer',
+                              color: 'var(--text-primary)'
+                            }}
+                          >
+                            Switch
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Categories Section */}
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.03em' }}>
+                    REPORT CATEGORIES
+                  </span>
+                  {!showAddForm && (
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => setShowAddForm(true)}
+                      style={{ padding: '8px 14px', fontSize: '0.84rem', borderRadius: 'var(--radius-sm)' }}
+                      id="settings-add-category-btn"
+                    >
+                      <Plus size={16} />
+                      <span>Add Category</span>
+                    </button>
+                  )}
+                </div>
+
+                {showAddForm && (
+                  <form
+                    onSubmit={handleSubmit}
+                    style={{
+                      background: 'var(--bg-ice)',
+                      border: '1px solid var(--border-subtle)',
+                      borderRadius: 'var(--radius-md)',
+                      padding: '16px',
+                      marginBottom: '18px'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)' }}>
+                      <FolderPlus size={16} />
+                      <span>{editingCategoryId ? 'Edit Category' : 'New Category'}</span>
+                    </div>
+
+                    <div style={{ marginBottom: '12px' }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '4px' }}>
+                        Category Name
+                      </label>
+                      <input
+                        type="text"
+                        value={label}
+                        onChange={(e) => setLabel(e.target.value)}
+                        placeholder="e.g. Cardiology, Dental, Eye Care"
+                        autoFocus
+                        required
+                        style={{
+                          width: '100%',
+                          padding: '9px 12px',
+                          borderRadius: 'var(--radius-sm)',
+                          border: '1px solid var(--border-subtle)',
+                          fontSize: '0.88rem',
+                          background: '#fff'
+                        }}
+                      />
+                    </div>
+
+                    <div style={{ marginBottom: '14px' }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
+                        Icon
+                      </label>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {EMOJI_OPTIONS.map((emoji) => (
+                          <button
+                            key={emoji}
+                            type="button"
+                            onClick={() => setIcon(emoji)}
+                            style={{
+                              width: '34px',
+                              height: '34px',
+                              borderRadius: 'var(--radius-sm)',
+                              border: icon === emoji ? '2px solid var(--primary)' : '1px solid var(--border-subtle)',
+                              background: icon === emoji ? '#eff6ff' : '#fff',
+                              cursor: 'pointer',
+                              fontSize: '1.05rem',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center'
+                            }}
+                          >
+                            {emoji}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAddForm(false);
+                          setEditingCategoryId(null);
+                          setLabel('');
+                          setIcon('📁');
+                        }}
+                        style={{
+                          padding: '7px 14px',
+                          fontSize: '0.82rem',
+                          borderRadius: 'var(--radius-sm)',
+                          border: '1px solid var(--border-subtle)',
+                          background: '#fff',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        style={{ padding: '7px 16px', fontSize: '0.82rem', borderRadius: 'var(--radius-sm)' }}
+                      >
+                        Save Category
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+                {/* Category List */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  {categories.map((cat) => (
+                    <div
+                      key={cat.id}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '12px 14px',
+                        borderRadius: 'var(--radius-sm)',
+                        border: '1px solid var(--border-subtle)',
+                        background: '#fff',
+                        fontSize: '0.9rem'
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <span>{cat.icon}</span>
+                        <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{cat.label}</span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        {cat.isCustom && (
+                          <span style={{
+                            fontSize: '0.72rem',
+                            fontWeight: 700,
+                            padding: '2px 8px',
+                            borderRadius: '999px',
+                            background: '#eff6ff',
+                            color: 'var(--primary)'
+                          }}>
+                            Custom
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleEditCategory(cat)}
+                          aria-label={`Edit ${cat.label}`}
+                          style={{
+                            padding: '5px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--border-subtle)',
+                            background: '#fff',
+                            cursor: 'pointer',
+                            color: 'var(--text-secondary)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                          }}
+                        >
+                          <Pencil size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCategory(cat.id)}
+                          aria-label={`Delete ${cat.label}`}
+                          style={{
+                            padding: '5px',
+                            borderRadius: 'var(--radius-sm)',
+                            border: '1px solid var(--rose-border)',
+                            background: 'var(--rose-bg)',
+                            cursor: 'pointer',
+                            color: 'var(--rose)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                          }}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

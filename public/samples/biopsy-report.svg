@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#7c3aed" />
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="bold">ONCO-PATHOLOGY HISTOPATHOLOGY LABORATORY</text>
+  <text x="40" y="82" fill="#e9d5ff" font-size="13">DEPARTMENT OF ONCOLOGICAL SURGICAL PATHOLOGY &amp; IMMUNOHISTOCHEMISTRY (IHC)</text>
+  <text x="760" y="52" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">BIOPSY ID: BIO-2024-8841</text>
+  <text x="760" y="82" fill="#ede9fe" font-size="13" text-anchor="end">DATE: 12-DEC-2024 (Day 0)</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="140" width="720" height="95" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="170" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="170" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="440" y="170" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="170" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="198" fill="#475569" font-size="13">Clinical Indication:</text>
+  <text x="180" y="198" fill="#0f172a" font-size="13">Right Breast Upper Outer Quadrant Mass (2.4 cm)</text>
+  <text x="440" y="198" fill="#475569" font-size="13">Procedure:</text>
+  <text x="520" y="198" fill="#0f172a" font-size="13">USG Guided Core Needle Biopsy</text>
+
+  <text x="60" y="222" fill="#475569" font-size="13">Consultant Pathologist:</text>
+  <text x="210" y="222" fill="#0f172a" font-size="13">Dr. Ananya Roy (MD Path, FICP)</text>
+  <text x="440" y="222" fill="#475569" font-size="13">Status:</text>
+  <text x="500" y="222" fill="#7c3aed" font-size="13" font-weight="bold">DIAGNOSIS CONFIRMED</text>
+
+  <!-- Main Diagnosis Block -->
+  <rect x="40" y="255" width="720" height="120" rx="8" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5" />
+  <text x="60" y="285" fill="#6b21a8" font-size="15" font-weight="bold">HISTOPATHOLOGICAL DIAGNOSIS:</text>
+  <text x="60" y="315" fill="#0f172a" font-size="16" font-weight="bold">INVASIVE DUCTAL CARCINOMA (IDC) - NOT OTHERWISE SPECIFIED (NOS)</text>
+  <text x="60" y="342" fill="#334155" font-size="13">Histologic Grade: Grade II (Nottingham Histologic Score: 7/9) • Tubule Formation: 3, Pleomorphism: 2, Mitosis: 2</text>
+  <text x="60" y="362" fill="#64748b" font-size="12">Desmoplastic stroma with prominent tumor-infiltrating lymphocytes (TILs ~20%). No extensive in situ component.</text>
+
+  <!-- IHC Biomarkers Table -->
+  <rect x="40" y="395" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="418" fill="#7c3aed" font-size="14" font-weight="bold">IMMUNOHISTOCHEMISTRY (IHC) RECEPTOR PROFILE</text>
+
+  <text x="50" y="455" fill="#64748b" font-size="12" font-weight="bold">BIOMARKER</text>
+  <text x="260" y="455" fill="#64748b" font-size="12" font-weight="bold">RESULT / SCORE</text>
+  <text x="450" y="455" fill="#64748b" font-size="12" font-weight="bold">PERCENTAGE</text>
+  <text x="610" y="455" fill="#64748b" font-size="12" font-weight="bold">INTERPRETATION</text>
+  <line x1="40" y1="465" x2="760" y2="465" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- HER2 Row (Highlighted) -->
+  <rect x="40" y="475" width="720" height="35" fill="#fdf2f8" />
+  <text x="50" y="498" fill="#9d174d" font-size="14" font-weight="bold">HER2 / neu (CerbB2)</text>
+  <text x="260" y="498" fill="#be185d" font-size="14" font-weight="bold">Score 3+ (Positive)</text>
+  <text x="450" y="498" fill="#0f172a" font-size="13">&gt; 10% intense membrane</text>
+  <text x="610" y="498" fill="#be185d" font-size="13" font-weight="bold">POSITIVE (Targetable)</text>
+  <line x1="40" y1="510" x2="760" y2="510" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- ER Row -->
+  <text x="50" y="540" fill="#0f172a" font-size="14">Estrogen Receptor (ER)</text>
+  <text x="260" y="540" fill="#15803d" font-size="14" font-weight="bold">Positive (Allred 7/8)</text>
+  <text x="450" y="540" fill="#0f172a" font-size="13">80% Strong nuclear</text>
+  <text x="610" y="540" fill="#15803d" font-size="13">POSITIVE</text>
+  <line x1="40" y1="555" x2="760" y2="555" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- PR Row -->
+  <text x="50" y="585" fill="#0f172a" font-size="14">Progesterone Receptor (PR)</text>
+  <text x="260" y="585" fill="#15803d" font-size="14" font-weight="bold">Positive (Allred 6/8)</text>
+  <text x="450" y="585" fill="#0f172a" font-size="13">60% Moderate nuclear</text>
+  <text x="610" y="585" fill="#15803d" font-size="13">POSITIVE</text>
+  <line x1="40" y1="600" x2="760" y2="600" stroke="#f1f5f9" stroke-width="1" />
+
+  <!-- Ki-67 Row -->
+  <text x="50" y="630" fill="#0f172a" font-size="14">Ki-67 Proliferation Index</text>
+  <text x="260" y="630" fill="#b45309" font-size="14" font-weight="bold">High Proliferation</text>
+  <text x="450" y="630" fill="#0f172a" font-size="13">35% Nuclear positivity</text>
+  <text x="610" y="630" fill="#b45309" font-size="13">HIGH PROLIFERATION</text>
+  <line x1="40" y1="645" x2="760" y2="645" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Molecular Subtype Conclusion -->
+  <rect x="40" y="675" width="720" height="100" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="705" fill="#0f172a" font-size="14" font-weight="bold">MOLECULAR SUBTYPE CONCLUSION:</text>
+  <text x="60" y="730" fill="#7c3aed" font-size="15" font-weight="bold">Luminal B (HER2-enriched / HER2-Positive) Breast Carcinoma</text>
+  <text x="60" y="755" fill="#475569" font-size="13">Recommendation: Candidate for Anti-HER2 targeted monoclonal therapy (Trastuzumab + Pertuzumab) with Taxane chemotherapy.</text>
+
+  <!-- Signatures -->
+  <line x1="40" y1="960" x2="760" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="990" fill="#0f172a" font-size="13" font-weight="bold">Dr. Ananya Roy, MD</text>
+  <text x="60" y="1010" fill="#64748b" font-size="12">Senior Consultant Oncopathologist</text>
+  <text x="740" y="990" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">Dr. S. K. Mahajan, FRCPath</text>
+  <text x="740" y="1010" fill="#64748b" font-size="12" text-anchor="end">Director of Laboratory Services</text>
+</svg>

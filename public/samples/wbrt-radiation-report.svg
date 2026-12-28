@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#059669" />
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="bold">DIVISION OF RADIATION ONCOLOGY &amp; RADIOTHERAPY</text>
+  <text x="40" y="82" fill="#a7f3d0" font-size="13">LINEAR ACCELERATOR (LINAC) • STEREOTACTIC &amp; WHOLE BRAIN RT (WBRT)</text>
+  <text x="760" y="52" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">RT COURSE: WBRT-2025-019</text>
+  <text x="760" y="82" fill="#d1fae5" font-size="13" text-anchor="end">DATES: 13-JAN TO 25-JAN-2025 (Day 32)</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="140" width="720" height="95" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="170" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="170" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="440" y="170" fill="#475569" font-size="13">Age / Gender:</text>
+  <text x="540" y="170" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / Female</text>
+
+  <text x="60" y="198" fill="#475569" font-size="13">Treating Radiation Oncologist:</text>
+  <text x="240" y="198" fill="#0f172a" font-size="13">Dr. Vikram Singhal (MD Radiotherapy)</text>
+  <text x="440" y="198" fill="#475569" font-size="13">Modality:</text>
+  <text x="510" y="198" fill="#0f172a" font-size="13">6 MV Photons TrueBeam LINAC</text>
+
+  <text x="60" y="222" fill="#475569" font-size="13">Prescription Target:</text>
+  <text x="190" y="222" fill="#0f172a" font-size="13">Whole Brain Parenchyma with Hippocampal Sparing</text>
+  <text x="440" y="222" fill="#475569" font-size="13">Status:</text>
+  <text x="500" y="222" fill="#059669" font-size="13" font-weight="bold">5 CYCLES COMPLETED</text>
+
+  <!-- Radiotherapy Protocol Summary -->
+  <rect x="40" y="255" width="720" height="130" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5" />
+  <text x="60" y="285" fill="#065f46" font-size="15" font-weight="bold">COURSE COMPLETION SUMMARY:</text>
+  <text x="60" y="315" fill="#0f172a" font-size="16" font-weight="bold">5 CYCLES COMPLETED (Total Dose: 20.0 Gy in 5 Fractions @ 4.0 Gy / fraction)</text>
+  <text x="60" y="342" fill="#334155" font-size="13">Treatment Dates: Cycle 1 (13 Jan), Cycle 2 (16 Jan), Cycle 3 (19 Jan), Cycle 4 (22 Jan), Cycle 5 (25 Jan 2025)</text>
+  <text x="60" y="365" fill="#047857" font-size="13" font-weight="600">Patient tolerated radiation sessions well with concurrent Dexamethasone &amp; Ondansetron coverage. No Grade 3 neuro-toxicity.</text>
+
+  <!-- Table of Radiation Delivery -->
+  <rect x="40" y="405" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="428" fill="#059669" font-size="14" font-weight="bold">DAILY FRACTIONATION &amp; DOSIMETRY LOG</text>
+
+  <text x="50" y="465" fill="#64748b" font-size="12" font-weight="bold">SESSION</text>
+  <text x="160" y="465" fill="#64748b" font-size="12" font-weight="bold">DATE</text>
+  <text x="290" y="465" fill="#64748b" font-size="12" font-weight="bold">FRACTION DOSE</text>
+  <text x="450" y="465" fill="#64748b" font-size="12" font-weight="bold">CUMULATIVE DOSE</text>
+  <text x="620" y="465" fill="#64748b" font-size="12" font-weight="bold">STATUS</text>
+  <line x1="40" y1="475" x2="760" y2="475" stroke="#cbd5e1" stroke-width="1" />
+
+  <text x="50" y="505" fill="#0f172a" font-size="14">Cycle 1</text>
+  <text x="160" y="505" fill="#0f172a" font-size="13">13 Jan 2025</text>
+  <text x="290" y="505" fill="#0f172a" font-size="13">400 cGy (4.0 Gy)</text>
+  <text x="450" y="505" fill="#0f172a" font-size="13">4.0 Gy</text>
+  <text x="620" y="505" fill="#15803d" font-size="13" font-weight="bold">Delivered</text>
+  <line x1="40" y1="520" x2="760" y2="520" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="545" fill="#0f172a" font-size="14">Cycle 2</text>
+  <text x="160" y="545" fill="#0f172a" font-size="13">16 Jan 2025</text>
+  <text x="290" y="545" fill="#0f172a" font-size="13">400 cGy (4.0 Gy)</text>
+  <text x="450" y="545" fill="#0f172a" font-size="13">8.0 Gy</text>
+  <text x="620" y="545" fill="#15803d" font-size="13" font-weight="bold">Delivered</text>
+  <line x1="40" y1="560" x2="760" y2="560" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="585" fill="#0f172a" font-size="14">Cycle 3</text>
+  <text x="160" y="585" fill="#0f172a" font-size="13">19 Jan 2025</text>
+  <text x="290" y="585" fill="#0f172a" font-size="13">400 cGy (4.0 Gy)</text>
+  <text x="450" y="585" fill="#0f172a" font-size="13">12.0 Gy</text>
+  <text x="620" y="585" fill="#15803d" font-size="13" font-weight="bold">Delivered</text>
+  <line x1="40" y1="600" x2="760" y2="600" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="625" fill="#0f172a" font-size="14">Cycle 4</text>
+  <text x="160" y="625" fill="#0f172a" font-size="13">22 Jan 2025</text>
+  <text x="290" y="625" fill="#0f172a" font-size="13">400 cGy (4.0 Gy)</text>
+  <text x="450" y="625" fill="#0f172a" font-size="13">16.0 Gy</text>
+  <text x="620" y="625" fill="#15803d" font-size="13" font-weight="bold">Delivered</text>
+  <line x1="40" y1="640" x2="760" y2="640" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="665" fill="#0f172a" font-size="14">Cycle 5</text>
+  <text x="160" y="665" fill="#0f172a" font-size="13">25 Jan 2025</text>
+  <text x="290" y="665" fill="#0f172a" font-size="13">400 cGy (4.0 Gy)</text>
+  <text x="450" y="665" fill="#0f172a" font-size="13">20.0 Gy (Complete)</text>
+  <text x="620" y="665" fill="#15803d" font-size="13" font-weight="bold">Delivered</text>
+  <line x1="40" y1="680" x2="760" y2="680" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Post Radiotherapy Care -->
+  <rect x="40" y="710" width="720" height="90" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="738" fill="#0f172a" font-size="14" font-weight="bold">DISCHARGE &amp; NEXT ONCOLOGY STEP:</text>
+  <text x="60" y="763" fill="#475569" font-size="13">1. Taper Tab Dexamethasone 4mg gradually over 10 days.</text>
+  <text x="60" y="785" fill="#059669" font-size="13" font-weight="600">2. Medical Oncology consultation planned for Systemic Targeted Chemotherapy (Trastuzumab + Pertuzumab).</text>
+
+  <!-- Signatures -->
+  <line x1="40" y1="960" x2="760" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="990" fill="#0f172a" font-size="13" font-weight="bold">Dr. Vikram Singhal, MD</text>
+  <text x="60" y="1010" fill="#64748b" font-size="12">Lead Radiation Oncologist</text>
+  <text x="740" y="990" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">Dr. P. Narayanan, DNB</text>
+  <text x="740" y="1010" fill="#64748b" font-size="12" text-anchor="end">Chief Medical Physicist</text>
+</svg>

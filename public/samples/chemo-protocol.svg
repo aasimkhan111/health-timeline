@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" style="background:#ffffff; font-family: 'Segoe UI', Arial, sans-serif;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="120" fill="#db2777" />
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="bold">DAYCARE MEDICAL ONCOLOGY CHEMOTHERAPY UNIT</text>
+  <text x="40" y="82" fill="#fce7f3" font-size="13">TARGETED BIOLOGICAL &amp; CYTOTOXIC INFUSION PROTOCOL</text>
+  <text x="760" y="52" fill="#ffffff" font-size="15" text-anchor="end" font-weight="bold">CHEMO REG: THP-2025-06</text>
+  <text x="760" y="82" fill="#fdf2f8" font-size="13" text-anchor="end">DATE: 26-JAN-2025 (Day 45)</text>
+
+  <!-- Patient Details Box -->
+  <rect x="40" y="140" width="720" height="95" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="170" fill="#475569" font-size="13">Patient Name:</text>
+  <text x="160" y="170" fill="#0f172a" font-size="14" font-weight="bold">Mrs. Shanti Devi</text>
+  <text x="440" y="170" fill="#475569" font-size="13">Age / Weight / BSA:</text>
+  <text x="570" y="170" fill="#0f172a" font-size="14" font-weight="bold">58 Yrs / 64 kg / 1.66 m²</text>
+
+  <text x="60" y="198" fill="#475569" font-size="13">Attending Medical Oncologist:</text>
+  <text x="250" y="198" fill="#0f172a" font-size="13">Dr. Meera Nambiar (DM Medical Oncology)</text>
+  <text x="440" y="198" fill="#475569" font-size="13">ECHO / LVEF:</text>
+  <text x="540" y="198" fill="#15803d" font-size="13" font-weight="bold">62% (Good Cardiac Function)</text>
+
+  <text x="60" y="222" fill="#475569" font-size="13">Regimen Protocol:</text>
+  <text x="190" y="222" fill="#0f172a" font-size="13" font-weight="bold">THP: Trastuzumab (Herceptin) + Pertuzumab (Perjeta) + Paclitaxel</text>
+  <text x="650" y="222" fill="#db2777" font-size="13" font-weight="bold">6 CYCLES</text>
+
+  <!-- Summary of 6 Cycles -->
+  <rect x="40" y="255" width="720" height="120" rx="8" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1.5" />
+  <text x="60" y="285" fill="#9d174d" font-size="15" font-weight="bold">REGIMEN DELIVERY SUMMARY:</text>
+  <text x="60" y="312" fill="#0f172a" font-size="15" font-weight="bold">6 CYCLES ADMINISTERED EVERY 3 WEEKS (26 Jan to May 2025)</text>
+  <text x="60" y="338" fill="#334155" font-size="13">Dual HER2 blockade with Trastuzumab 8mg/kg loading -> 6mg/kg maintenance + Pertuzumab 840mg -> 420mg + Paclitaxel 80mg/m² weekly.</text>
+  <text x="60" y="360" fill="#db2777" font-size="13" font-weight="600">Response Evaluation: Significant clinical tumor reduction noted in primary right breast lump and axillary nodes.</text>
+
+  <!-- Infusion Log Table -->
+  <rect x="40" y="395" width="720" height="35" fill="#f1f5f9" />
+  <text x="50" y="418" fill="#db2777" font-size="14" font-weight="bold">DRUG INFUSION BREAKDOWN</text>
+
+  <text x="50" y="455" fill="#64748b" font-size="12" font-weight="bold">AGENT</text>
+  <text x="240" y="455" fill="#64748b" font-size="12" font-weight="bold">DOSE CALCULATED</text>
+  <text x="420" y="455" fill="#64748b" font-size="12" font-weight="bold">VEHICLE / DURATION</text>
+  <text x="620" y="455" fill="#64748b" font-size="12" font-weight="bold">TOLERABILITY</text>
+  <line x1="40" y1="465" x2="760" y2="465" stroke="#cbd5e1" stroke-width="1" />
+
+  <text x="50" y="495" fill="#0f172a" font-size="14" font-weight="bold">Inj. Pertuzumab (Perjeta)</text>
+  <text x="240" y="495" fill="#0f172a" font-size="13">840 mg / 420 mg</text>
+  <text x="420" y="495" fill="#0f172a" font-size="13">250 ml NS over 60 min</text>
+  <text x="620" y="495" fill="#15803d" font-size="13" font-weight="bold">No hypersensitivity</text>
+  <line x1="40" y1="510" x2="760" y2="510" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="540" fill="#0f172a" font-size="14" font-weight="bold">Inj. Trastuzumab (Herceptin)</text>
+  <text x="240" y="540" fill="#0f172a" font-size="13">420 mg (6 mg/kg)</text>
+  <text x="420" y="540" fill="#0f172a" font-size="13">250 ml NS over 90 min</text>
+  <text x="620" y="540" fill="#15803d" font-size="13" font-weight="bold">Well tolerated</text>
+  <line x1="40" y1="555" x2="760" y2="555" stroke="#f1f5f9" stroke-width="1" />
+
+  <text x="50" y="585" fill="#0f172a" font-size="14" font-weight="bold">Inj. Paclitaxel (Taxol)</text>
+  <text x="240" y="585" fill="#0f172a" font-size="13">130 mg (80 mg/m²)</text>
+  <text x="420" y="585" fill="#0f172a" font-size="13">500 ml NS with filter 3 hrs</text>
+  <text x="620" y="585" fill="#15803d" font-size="13" font-weight="bold">Pre-meds given</text>
+  <line x1="40" y1="600" x2="760" y2="600" stroke="#cbd5e1" stroke-width="1" />
+
+  <rect x="40" y="630" width="720" height="90" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="60" y="658" fill="#0f172a" font-size="14" font-weight="bold">SUPPORTIVE MEDICATIONS &amp; LABS:</text>
+  <text x="60" y="683" fill="#475569" font-size="13">• Pre-medications: Inj. Dexamethasone 16mg + Inj. Avil + Inj. Pantoprazole 40mg + Inj. Emeset 8mg.</text>
+  <text x="60" y="703" fill="#475569" font-size="13">• Post-chemo: Tab Ondansetron 8mg SOS. Repeat CBC on Day 8 of cycle.</text>
+
+  <!-- Signatures -->
+  <line x1="40" y1="960" x2="760" y2="960" stroke="#cbd5e1" stroke-width="1" />
+  <text x="60" y="990" fill="#0f172a" font-size="13" font-weight="bold">Dr. Meera Nambiar, MD, DM</text>
+  <text x="60" y="1010" fill="#64748b" font-size="12">Senior Consultant Medical Oncologist</text>
+  <text x="740" y="990" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">Sister Teresa Roy, RN</text>
+  <text x="740" y="1010" fill="#64748b" font-size="12" text-anchor="end">Head Daycare Oncology Nurse</text>
+</svg>
