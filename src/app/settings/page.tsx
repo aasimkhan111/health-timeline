@@ -168,29 +168,29 @@ export default function SettingsPage() {
       />
 
       <div className="main-content-layout">
-        <main className="app-container" style={{ flex: 1, padding: '24px 20px 60px' }}>
+        <main className="app-container settings-page-container">
           <div style={{ maxWidth: '680px', margin: '0 auto' }}>
             {/* Top Bar */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
               <button
                 type="button"
-                className="btn-icon-only mobile-menu-btn"
+                className="btn-icon-only sidebar-toggle-btn"
                 onClick={() => setIsSidebarOpen((prev) => !prev)}
                 aria-label="Toggle menu"
               >
-                <Menu size={20} />
+                <Menu size={18} />
               </button>
               <Link
                 href="/"
                 className="btn btn-secondary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
               >
-                <ArrowLeft size={16} />
-                <span>Back to CareTimeline</span>
+                <ArrowLeft size={15} />
+                <span>Back</span>
               </Link>
             </div>
 
-            <div className="card" style={{ padding: '28px' }}>
+            <div className="section-card-shell settings-card-shell">
               {/* Page Header */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '28px' }}>
                 <div style={{
@@ -217,9 +217,9 @@ export default function SettingsPage() {
 
               {/* Profiles Section */}
               <div style={{ marginBottom: '32px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Users size={15} />
+                <div className="settings-section-header">
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.03em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Users size={14} />
                     PATIENT PROFILES
                   </span>
                   {!showProfileForm && (
@@ -227,10 +227,10 @@ export default function SettingsPage() {
                       type="button"
                       className="btn btn-primary"
                       onClick={() => setShowProfileForm(true)}
-                      style={{ padding: '8px 14px', fontSize: '0.84rem', borderRadius: 'var(--radius-sm)' }}
+                      style={{ padding: '7px 12px', fontSize: '0.78rem', borderRadius: 'var(--radius-sm)' }}
                       id="settings-add-profile-btn"
                     >
-                      <UserPlus size={16} />
+                      <UserPlus size={14} />
                       <span>Create Profile</span>
                     </button>
                   )}
@@ -435,8 +435,8 @@ export default function SettingsPage() {
 
               {/* Categories Section */}
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.03em' }}>
+                <div className="settings-section-header">
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', letterSpacing: '0.03em' }}>
                     REPORT CATEGORIES
                   </span>
                   {!showAddForm && (
@@ -444,10 +444,10 @@ export default function SettingsPage() {
                       type="button"
                       className="btn btn-primary"
                       onClick={() => setShowAddForm(true)}
-                      style={{ padding: '8px 14px', fontSize: '0.84rem', borderRadius: 'var(--radius-sm)' }}
+                      style={{ padding: '7px 12px', fontSize: '0.78rem', borderRadius: 'var(--radius-sm)' }}
                       id="settings-add-category-btn"
                     >
-                      <Plus size={16} />
+                      <Plus size={14} />
                       <span>Add Category</span>
                     </button>
                   )}

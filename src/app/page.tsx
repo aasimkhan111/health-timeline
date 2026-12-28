@@ -213,24 +213,10 @@ export default function HomePage() {
           patientName={data.patient.name}
         />
 
-        <main className="app-container" style={{ flex: 1, marginTop: '24px', paddingBottom: '60px' }}>
+        <main className="app-container main-page-container">
           {saveToast && (
-            <div style={{
-              position: 'fixed',
-              bottom: '24px',
-              right: '24px',
-              background: 'var(--accent-success)',
-              color: '#fff',
-              padding: '12px 20px',
-              borderRadius: 'var(--radius-md)',
-              boxShadow: 'var(--shadow-lg)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              zIndex: 1000,
-              animation: 'fadeIn 0.2s ease-out'
-            }}>
-              <CheckCircle2 size={18} />
+            <div className="save-toast">
+              <CheckCircle2 size={16} />
               <span style={{ fontWeight: 600 }}>{saveToast}</span>
             </div>
           )}
@@ -248,15 +234,15 @@ export default function HomePage() {
           )}
 
           {activeTab === 'reports' && (
-            <div style={{ background: 'var(--bg-card)', padding: '24px', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>All Diagnostic Scans &amp; Reports ({data.reports.length})</h2>
+            <div className="section-card-shell">
+              <div className="section-card-header">
+                <h2 className="section-card-title">All Diagnostic Scans &amp; Reports ({data.reports.length})</h2>
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => setActiveTab('timeline')}
                 >
-                  ← Back to Treatment Timeline
+                  ← Back
                 </button>
               </div>
               <ReportsGallery
@@ -271,15 +257,15 @@ export default function HomePage() {
           )}
 
           {activeTab === 'medications' && (
-            <div style={{ background: 'var(--bg-card)', padding: '24px', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
-                <h2 style={{ fontSize: '1.3rem', fontWeight: 800 }}>Active Daily Prescriptions &amp; Schedule</h2>
+            <div className="section-card-shell">
+              <div className="section-card-header">
+                <h2 className="section-card-title">Daily Medications</h2>
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => setActiveTab('timeline')}
                 >
-                  ← Back to Treatment Timeline
+                  ← Back to Timeline
                 </button>
               </div>
               <MedicationsList

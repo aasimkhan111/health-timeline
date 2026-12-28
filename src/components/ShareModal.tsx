@@ -74,15 +74,16 @@ export default function ShareModal({ isOpen, onClose, patientName = "Mrs. Shanti
             <label style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Direct 1-Click Link:
             </label>
-            <div style={{ display: 'flex', gap: '10px', marginTop: '8px' }}>
+            <div className="share-url-row">
               <input
                 type="text"
                 readOnly
                 value={shareUrl}
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.9rem',
+                  fontSize: '0.84rem',
                   background: 'var(--bg-ice)',
                   borderRadius: 'var(--radius-md)'
                 }}
@@ -94,7 +95,7 @@ export default function ShareModal({ isOpen, onClose, patientName = "Mrs. Shanti
                 className="btn btn-primary"
                 id="copy-share-url-btn"
               >
-                {copiedLink ? <Check size={16} /> : <Copy size={16} />}
+                {copiedLink ? <Check size={15} /> : <Copy size={15} />}
                 <span>{copiedLink ? 'Copied!' : 'Copy Link'}</span>
               </button>
             </div>
@@ -148,47 +149,31 @@ export default function ShareModal({ isOpen, onClose, patientName = "Mrs. Shanti
           </div>
 
           {/* QR Code and Multi-device */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            background: 'var(--bg-ice)',
-            padding: '18px 22px',
-            borderRadius: 'var(--radius-xl)',
-            border: '1px solid var(--border-subtle)'
-          }}>
+          <div className="share-qr-row">
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)', marginBottom: '4px' }}>
+              <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '4px' }}>
                 Scan with Phone Camera
               </div>
-              <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', maxWidth: '300px', lineHeight: 1.45 }}>
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', maxWidth: '300px', lineHeight: 1.45 }}>
                 Doctor or family members can scan this QR code directly with their smartphone camera to open reports immediately.
               </p>
-              <div style={{ display: 'flex', gap: '14px', marginTop: '12px', fontSize: '0.82rem', color: 'var(--primary)', fontWeight: 700 }}>
+              <div className="share-device-tags">
                 <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <Smartphone size={15} /> Mobile View
+                  <Smartphone size={14} /> Mobile View
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                  <Monitor size={15} /> Windows / Mac
+                  <Monitor size={14} /> Windows / Mac
                 </span>
               </div>
             </div>
 
-            <div style={{
-              background: '#ffffff',
-              padding: '10px',
-              borderRadius: 'var(--radius-lg)',
-              boxShadow: 'var(--shadow-md)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}>
+            <div className="share-qr-box">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={qrCodeUrl}
                 alt="Medical Dossier QR Code"
-                width={125}
-                height={125}
+                width={115}
+                height={115}
                 style={{ borderRadius: '6px' }}
               />
             </div>

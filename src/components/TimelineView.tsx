@@ -29,6 +29,28 @@ function formatTimelineDate(dateStr: string): string {
   return dateStr;
 }
 
+function formatTimelineTime(event: TimelineEvent): string | null {
+  if (event.date && event.date.includes('T')) {
+    const parsed = Date.parse(event.date);
+    if (!Number.isNaN(parsed)) {
+      return new Date(parsed).toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+  }
+  const idMatch = /^time-(\d{13})/.exec(event.id || '');
+  if (idMatch) {
+    return new Date(Number(idMatch[1])).toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+  }
+  return null;
+}
+
 interface TimelineViewProps {
   events: TimelineEvent[];
   reports: MedicalReport[];
@@ -345,28 +367,7 @@ export default function TimelineView({
                 event.categoryLabel || (event.specialty && event.specialty !== 'General' ? event.specialty : ''),
                 event.doctorName ? `Dr. ${event.doctorName.replace(/^dr\.?\s*/i, '')}` : ''
               ].filter(Boolean);
-
-function formatTimelineTime(event: TimelineEvent): string | null {
-  if (event.date && event.date.includes('T')) {
-    const parsed = Date.parse(event.date);
-    if (!Number.isNaN(parsed)) {
-      return new Date(parsed).toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-      });
-    }
-  }
-  const idMatch = /^time-(\d{13})/.exec(event.id || '');
-  if (idMatch) {
-    return new Date(Number(idMatch[1])).toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
-    });
-  }
-  return null;
-}
+              const timeLabel = formatTimelineTime(event);
 
               return (
                 <div key={event.id} className="timeline-entry-row" id={`timeline-entry-${event.id}`}>
@@ -375,8 +376,8 @@ function formatTimelineTime(event: TimelineEvent): string | null {
                     <div className={`timeline-node-circle ${isFollowup ? 'followup-node' : ''}`} />
                     <div className="timeline-date-block">
                       <span className="timeline-date-text">{formatTimelineDate(event.date)}</span>
-                      {formatTimelineTime(event) && (
-                        <span className="timeline-day-label">{formatTimelineTime(event)}</span>
+                      {timeLabel && (
+                        <span className="timeline-day-label">{timeLabel}</span>
                       )}
                     </div>
                   </div>

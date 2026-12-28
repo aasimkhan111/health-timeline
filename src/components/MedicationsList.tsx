@@ -181,25 +181,13 @@ export default function MedicationsList({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
       {/* Header Bar */}
-      <div
-        style={{
-          background: 'var(--bg-card-subtle)',
-          padding: '18px 20px',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-subtle)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '14px'
-        }}
-      >
+      <div className="med-header-bar">
         <div>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-            Daily Medications {profileName ? `• ${profileName}` : ''} ({activeCount} active)
+          <h3 className="med-header-title">
+            {profileName ? `${profileName}` : 'Daily Medications'} ({activeCount} active)
           </h3>
-          <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-            Permanently synced per profile with mealtime dosage schedule &amp; clinical indications.
+          <p className="med-header-sub">
+            Synced per profile with mealtime schedule &amp; indications.
           </p>
         </div>
 
@@ -208,9 +196,9 @@ export default function MedicationsList({
             type="button"
             className="btn btn-primary"
             onClick={openAddModal}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
           >
-            <Plus size={16} /> Add Medication
+            <Plus size={15} /> Add Medication
           </button>
         )}
       </div>

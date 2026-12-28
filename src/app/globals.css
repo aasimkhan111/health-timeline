@@ -2160,7 +2160,7 @@ input:focus, textarea:focus, select:focus {
 }
 
 /* ==========================================================================
-   COMPREHENSIVE MOBILE RESPONSIVENESS POLISH
+   COMPREHENSIVE MOBILE RESPONSIVENESS & COMPACT MOBILE UI
    ========================================================================== */
 html,
 body {
@@ -2172,100 +2172,583 @@ body {
 .main-content-layout,
 .timeline-content-info,
 .timeline-pastel-card,
-.timeline-card-left-group {
+.timeline-card-left-group,
+.modal-title-group {
   min-width: 0;
 }
 
 .timeline-card-title,
 .timeline-card-specialty,
-.timeline-card-desc {
+.timeline-card-desc,
+.med-name,
+.report-card-title {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
+/* Default visibility helpers */
+.show-on-small {
+  display: none;
+}
+
+.navbar-mobile-title {
+  display: none;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* Reusable Layout Classes (replacing oversized inline styles) */
+.main-page-container {
+  flex: 1;
+  margin-top: 22px;
+  padding-bottom: 56px;
+}
+
+.section-card-shell {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.save-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--emerald);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1500;
+  font-size: 0.86rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Settings page layout */
+.settings-page-container {
+  flex: 1;
+  padding: 24px 20px 60px;
+}
+
+.settings-card-shell {
+  padding: 26px;
+}
+
+.settings-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* Medications header bar */
+.med-header-bar {
+  background: var(--bg-card-subtle);
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.med-header-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.med-header-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Add / Edit Event Modal Grids */
+.add-event-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.add-event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-event-row-2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.add-event-row-3 {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1.4fr;
+  gap: 14px;
+}
+
+.add-event-upload-box {
+  background: var(--bg-ice);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-event-upload-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-event-upload-btn {
+  flex: 1;
+  min-width: 140px;
+  justify-content: center;
+}
+
+/* Report Viewer Modal */
+.report-modal-dialog {
+  max-width: 1120px;
+  width: 96vw;
+  height: 92vh;
+  height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.report-modal-header {
+  padding: 12px 18px;
+  flex-shrink: 0;
+}
+
+.report-modal-header h3 {
+  font-size: 1.05rem;
+}
+
+.report-modal-header p {
+  font-size: 0.78rem;
+}
+
+.report-modal-footer {
+  padding: 10px 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.report-footer-left,
+.report-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Share Modal Layouts */
+.share-url-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.share-qr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg-ice);
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+}
+
+.share-device-tags {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.share-qr-box {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   TABLET & MOBILE (<= 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
+  .hide-on-small {
+    display: none !important;
+  }
+
+  .show-on-small {
+    display: inline;
+  }
+
+  .navbar-mobile-title {
+    display: block;
+  }
+
+  .main-page-container {
+    margin-top: 12px;
+    padding-bottom: 32px;
+  }
+
   .app-container {
-    padding: 0 14px 56px 14px;
+    padding: 0 12px 36px 12px;
   }
 
-  .navbar-actions {
-    gap: 6px;
-    flex-wrap: nowrap;
+  .section-card-shell {
+    padding: 14px;
+    border-radius: var(--radius-lg);
   }
 
+  .section-card-title {
+    font-size: 1.02rem;
+  }
+
+  .section-card-header {
+    margin-bottom: 12px;
+  }
+
+  .settings-page-container {
+    padding: 14px 12px 36px;
+  }
+
+  .settings-card-shell {
+    padding: 16px;
+  }
+
+  .save-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    justify-content: center;
+    font-size: 0.8rem;
+    padding: 9px 14px;
+  }
+
+  /* Modals fit mobile viewport cleanly (use dvh for URL bars) */
   .modal-overlay {
-    padding: 10px;
+    padding: 8px;
     align-items: flex-end;
   }
 
-  .modal-card,
   .modal-content,
-  .report-modal-card {
+  .modal-card {
     width: 100% !important;
     max-width: 100% !important;
-    max-height: 92vh !important;
-    border-radius: 20px 20px 12px 12px !important;
+    max-height: 94vh !important;
+    max-height: 94dvh !important;
+    border-radius: 18px !important;
     margin: 0 !important;
   }
 
+  .report-modal-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 94vh !important;
+    height: 94dvh !important;
+    border-radius: 16px !important;
+  }
+
+  .modal-header {
+    padding: 11px 14px;
+  }
+
+  .modal-title-group h3 {
+    font-size: 0.98rem;
+  }
+
+  .modal-title-group p {
+    font-size: 0.74rem;
+  }
+
   .modal-body {
+    padding: 14px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
 
   .modal-footer {
+    padding: 10px 12px;
+    gap: 6px;
     flex-wrap: wrap;
-    gap: 8px;
   }
 
-  .modal-footer > * {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  input,
-  textarea,
-  select {
-    font-size: 16px;
-    max-width: 100%;
-  }
-
-  .reports-grid {
-    grid-template-columns: 1fr !important;
-    gap: 14px !important;
-  }
-
+  /* Form rows collapse cleanly to 1 column */
+  .add-event-row-2,
+  .add-event-row-3,
   .form-row,
   .form-grid,
   .settings-grid,
   .summary-grid,
   .patient-meta-grid {
     grid-template-columns: 1fr !important;
-    flex-direction: column !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .app-container {
-    padding: 0 12px 48px 12px;
+    gap: 10px !important;
   }
 
-  .navbar {
+  .add-event-body {
+    gap: 11px;
+  }
+
+  .add-event-upload-box {
+    padding: 10px;
     gap: 8px;
   }
 
-  .navbar .btn,
-  .navbar button {
-    padding-left: 10px;
-    padding-right: 10px;
-    font-size: 0.82rem;
-    white-space: nowrap;
+  .add-event-upload-btn {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Share Modal stacks cleanly */
+  .share-url-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .share-url-row .btn {
+    width: 100%;
+  }
+
+  .share-qr-row {
+    flex-direction: column;
+    text-align: center;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .share-qr-row p {
+    max-width: none !important;
+  }
+
+  .share-device-tags {
+    justify-content: center;
+  }
+
+  /* Grids go 1-column */
+  .reports-grid,
+  .medication-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  /* Report modal compact footer */
+  .report-modal-footer {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .report-footer-left,
+  .report-footer-right {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .report-footer-left .report-action-btn,
+  .report-footer-right .report-action-btn {
+    flex: 1 1 0;
+    padding: 7px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
+    border-radius: 9px;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 14px;
+    padding: 8px 11px;
+    max-width: 100%;
+    border-radius: 10px;
+  }
+
+  .report-viewer-frame {
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+/* ==========================================================================
+   COMPACT MOBILE SIZING (<= 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  .app-container {
+    padding: 0 10px 28px 10px;
+  }
+
+  /* Compact Navbar */
+  .navbar {
+    height: 54px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .navbar-brand {
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+    gap: 5px;
+    border-radius: 10px;
+  }
+
+  .nav-btn-compact {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    height: 34px;
+  }
+
+  .btn-icon-only {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  /* Compact Sidebar Drawer */
+  .app-sidebar {
+    width: min(275px, 84vw);
+  }
+
+  .sidebar-header {
+    padding: 14px 16px;
+  }
+
+  .sidebar-header .brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .sidebar-nav-item {
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    border-radius: 10px;
+  }
+
+  .sidebar-count-badge {
+    font-size: 0.7rem;
+    padding: 1px 7px;
+  }
+
+  .sidebar-footer {
+    padding: 10px 14px;
+  }
+
+  /* Compact Treatment Timeline */
+  .treatment-timeline-container {
+    padding: 14px 12px;
+    border-radius: 14px;
+    margin-bottom: 20px;
   }
 
   .timeline-header-row {
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 12px;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+
+  .timeline-title-group {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .timeline-calendar-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .timeline-calendar-icon-box svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .timeline-main-heading {
+    font-size: 1.02rem;
+    line-height: 1.2;
+  }
+
+  .timeline-sub-heading {
+    font-size: 0.72rem;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  #timeline-filters-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    height: 32px;
+    flex-shrink: 0;
   }
 
   .timeline-filter-pills {
@@ -2273,7 +2756,8 @@ body {
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
+    gap: 6px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -2284,12 +2768,27 @@ body {
 
   .timeline-pill-btn {
     flex-shrink: 0;
+    padding: 5px 11px;
+    font-size: 0.73rem;
+  }
+
+  /* Compact Timeline Rows */
+  .timeline-rows-container {
+    gap: 12px;
+  }
+
+  .timeline-vertical-spine {
+    left: 6px !important;
+    top: 12px !important;
+    bottom: 12px !important;
+    width: 2px;
   }
 
   .timeline-entry-row {
     flex-direction: column !important;
-    gap: 6px !important;
-    padding-left: 20px;
+    align-items: stretch !important;
+    gap: 5px !important;
+    padding-left: 18px;
   }
 
   .timeline-spine-column {
@@ -2298,7 +2797,17 @@ body {
     padding-top: 0 !important;
     flex-direction: row !important;
     align-items: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
+    position: static;
+  }
+
+  .timeline-node-circle {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+    border-width: 3px;
   }
 
   .timeline-date-block {
@@ -2307,38 +2816,171 @@ body {
     gap: 6px;
   }
 
-  .timeline-vertical-spine {
-    left: 7px !important;
-    top: 10px !important;
-    bottom: -10px !important;
+  .timeline-date-text {
+    font-size: 0.76rem;
   }
 
+  .timeline-day-label {
+    font-size: 0.68rem;
+    margin-top: 0;
+  }
+
+  /* Compact Pastel Cards */
   .timeline-pastel-card {
     width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px;
   }
 
-  .app-sidebar {
-    width: min(300px, 86vw);
+  .timeline-card-left-group {
+    gap: 10px;
+    align-items: center;
   }
-}
 
-@media (max-width: 420px) {
-  .navbar .btn-label-hide-xs,
-  .navbar .hide-xs {
-    display: none;
+  .timeline-icon-badge {
+    width: 34px;
+    height: 34px;
+  }
+
+  .timeline-icon-badge svg {
+    width: 17px;
+    height: 17px;
   }
 
   .timeline-card-title {
-    font-size: 0.94rem;
+    font-size: 0.86rem;
+    line-height: 1.25;
   }
 
-  .timeline-action-pill-btn {
-    width: 100%;
-    justify-content: center;
+  .timeline-card-specialty {
+    font-size: 0.71rem;
+    margin-top: 1px;
+  }
+
+  .followup-badge-pill {
+    font-size: 0.62rem;
+    padding: 1px 6px;
+    gap: 3px;
   }
 
   .timeline-card-right-group {
-    width: 100%;
+    align-self: center !important;
+    width: auto !important;
+    flex-shrink: 0;
+  }
+
+  .timeline-action-pill-btn {
+    padding: 5px 9px;
+    gap: 4px;
+    width: auto !important;
+  }
+
+  .action-pill-label {
+    font-size: 0.7rem;
+  }
+
+  .action-pill-doc-icon {
+    display: none;
+  }
+
+  .action-pill-chevron {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Compact Medication Cards */
+  .med-header-bar {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .med-header-title {
+    font-size: 0.94rem;
+  }
+
+  .med-header-sub {
+    font-size: 0.74rem;
+  }
+
+  .medication-card {
+    padding: 12px 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+
+  .med-name {
+    font-size: 0.96rem;
+  }
+
+  .med-dose {
+    font-size: 0.76rem;
+  }
+
+  .med-timing-bar {
+    padding: 7px 10px;
+    gap: 5px;
+    border-radius: 10px;
+  }
+
+  .timing-pill {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  .badge {
+    font-size: 0.66rem;
+    padding: 2px 8px;
+  }
+
+  /* Compact Patient Summary & Report Cards */
+  .patient-card {
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+
+  .report-card {
+    border-radius: 14px;
+  }
+
+  .report-preview-thumb {
+    height: 120px;
+  }
+
+  .report-card-body {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .report-card-title {
+    font-size: 0.94rem;
+  }
+
+  .report-card-footer {
+    padding: 10px 12px;
+  }
+}
+
+/* ==========================================================================
+   ULTRA-SMALL PHONES (<= 380px)
+   ========================================================================== */
+@media (max-width: 380px) {
+  .navbar-mobile-title {
+    max-width: 110px;
+    font-size: 0.84rem;
+  }
+
+  .timeline-pastel-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .timeline-card-right-group {
+    align-self: flex-end !important;
   }
 }
 

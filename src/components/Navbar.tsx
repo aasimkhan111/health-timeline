@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { Activity, Share2, Sun, Moon, Plus, Menu } from 'lucide-react';
+import { Share2, Sun, Moon, Plus, Menu } from 'lucide-react';
 
 interface NavbarProps {
   onOpenShareModal: () => void;
@@ -49,9 +48,10 @@ export default function Navbar({
               aria-label="Toggle Navigation Sidebar"
               id="sidebar-toggle-btn"
             >
-              <Menu size={20} />
+              <Menu size={18} />
             </button>
           )}
+          <span className="navbar-mobile-title">{patientName}</span>
         </div>
 
         <div className="nav-actions">
@@ -59,11 +59,12 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="btn btn-primary hide-on-small"
+              className="btn btn-primary nav-btn-compact"
               id="nav-btn-add-record"
             >
-              <Plus size={16} />
-              <span>Add Record</span>
+              <Plus size={15} />
+              <span className="hide-on-small">Add Record</span>
+              <span className="show-on-small">Add</span>
             </button>
           )}
 
@@ -71,12 +72,13 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenShareModal}
-            className="btn btn-share"
+            className="btn btn-share nav-btn-compact"
             id="nav-btn-share"
             title="Share 1-click link via WhatsApp or QR Code"
           >
-            <Share2 size={16} />
-            <span>Share Link</span>
+            <Share2 size={15} />
+            <span className="hide-on-small">Share Link</span>
+            <span className="show-on-small">Share</span>
           </button>
 
           {/* Theme Toggle */}
@@ -87,7 +89,7 @@ export default function Navbar({
             aria-label="Toggle dark/light theme"
             id="nav-btn-theme"
           >
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
           </button>
         </div>
       </div>

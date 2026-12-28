@@ -235,8 +235,8 @@ export default function AddEventModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <form onSubmit={handleSubmit} className="add-event-form">
+          <div className="modal-body add-event-body">
             {errorMsg && (
               <div style={{
                 display: 'flex',
@@ -300,7 +300,7 @@ export default function AddEventModal({
             </div>
 
             {/* Event Title & Date */}
-            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '14px' }}>
+            <div className="add-event-row-2">
               <div>
                 <label style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                   EVENT / VISIT TITLE
@@ -342,7 +342,7 @@ export default function AddEventModal({
             </div>
 
             {/* Category & Doctor */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.4fr 1.4fr', gap: '14px' }}>
+            <div className="add-event-row-3">
               <div>
                 <label style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
                   CATEGORY *
@@ -407,16 +407,8 @@ export default function AddEventModal({
             </div>
 
             {/* Two Simple Upload Buttons: PDF/File & Camera */}
-            <div style={{
-              background: 'var(--bg-ice)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-lg)',
-              padding: '16px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px'
-            }}>
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <div className="add-event-upload-box">
+              <div className="add-event-upload-actions">
                 <input
                   ref={pdfInputRef}
                   type="file"
@@ -437,23 +429,21 @@ export default function AddEventModal({
 
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-secondary add-event-upload-btn"
                   onClick={() => pdfInputRef.current?.click()}
-                  style={{ flex: 1, minWidth: '160px', justifyContent: 'center' }}
                   id="btn-upload-pdf"
                 >
-                  <FileText size={16} />
-                  <span>{editingEvent ? 'Replace / Add PDF or File' : 'Upload PDF / File'}</span>
+                  <FileText size={15} />
+                  <span>{editingEvent ? 'Replace / Add File' : 'Upload PDF / File'}</span>
                 </button>
 
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-secondary add-event-upload-btn"
                   onClick={() => cameraInputRef.current?.click()}
-                  style={{ flex: 1, minWidth: '160px', justifyContent: 'center' }}
                   id="btn-take-photo"
                 >
-                  <Camera size={16} />
+                  <Camera size={15} />
                   <span>Take Photo</span>
                 </button>
               </div>

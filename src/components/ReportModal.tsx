@@ -101,26 +101,18 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
   return (
     <div className="modal-overlay" onClick={onClose} id="report-modal-overlay">
       <div
-        className="modal-content"
-        style={{
-          maxWidth: '1120px',
-          width: '96vw',
-          height: '92vh',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden'
-        }}
+        className="modal-content report-modal-dialog"
         onClick={(e) => e.stopPropagation()}
         id="report-modal-dialog"
       >
         {/* Slim Header */}
-        <div className="modal-header" style={{ padding: '12px 18px', flexShrink: 0 }}>
+        <div className="modal-header report-modal-header">
           <div className="modal-title-group" style={{ minWidth: 0 }}>
-            <h3 style={{ fontSize: '1.05rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <h3 style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {displayTitle}
             </h3>
             {metaParts.length > 0 && (
-              <p style={{ fontSize: '0.78rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <p style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {metaParts.join(' • ')}
               </p>
             )}
@@ -132,7 +124,7 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
             aria-label="Close entry preview"
             id="modal-close-btn"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
@@ -260,13 +252,13 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
         </div>
 
         {/* Compact Modal Footer */}
-        <div className="modal-footer" style={{ padding: '10px 18px', flexShrink: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginRight: 'auto', flexWrap: 'wrap' }}>
+        <div className="modal-footer report-modal-footer">
+          <div className="report-footer-left">
             {(displayNotes || (report?.keyValues && report.keyValues.length > 0)) && (
               <button
                 type="button"
                 onClick={() => setShowNotesPopup(true)}
-                className="btn btn-secondary"
+                className="btn btn-secondary report-action-btn"
                 id="notes-summary-btn"
                 style={{
                   color: 'var(--primary)',
@@ -274,18 +266,19 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                   background: 'var(--primary-subtle)'
                 }}
               >
-                <FileText size={16} />
-                <span>Notes &amp; Summary</span>
+                <FileText size={14} />
+                <span className="hide-on-small">Notes &amp; Summary</span>
+                <span className="show-on-small">Notes</span>
               </button>
             )}
             {onEdit && (
               <button
                 type="button"
                 onClick={onEdit}
-                className="btn btn-secondary"
+                className="btn btn-secondary report-action-btn"
                 id="edit-report-entry-btn"
               >
-                <Pencil size={16} />
+                <Pencil size={14} />
                 <span>Edit</span>
               </button>
             )}
@@ -293,7 +286,7 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="btn btn-secondary"
+                className="btn btn-secondary report-action-btn"
                 id="delete-report-entry-btn"
                 style={{
                   color: 'var(--rose)',
@@ -301,14 +294,14 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                   background: 'var(--rose-bg)'
                 }}
               >
-                <Trash2 size={16} />
+                <Trash2 size={14} />
                 <span>Delete</span>
               </button>
             )}
             {onDelete && confirmDelete && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--rose)' }}>
-                  Delete this entry?
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--rose)' }}>
+                  Delete?
                 </span>
                 <button
                   type="button"
@@ -316,24 +309,21 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                     setConfirmDelete(false);
                     onDelete();
                   }}
-                  className="btn btn-secondary"
+                  className="btn btn-secondary report-action-btn"
                   id="confirm-delete-entry-btn"
                   style={{
                     color: '#fff',
                     borderColor: 'var(--rose)',
-                    background: 'var(--rose)',
-                    padding: '6px 12px',
-                    fontSize: '0.8rem'
+                    background: 'var(--rose)'
                   }}
                 >
-                  Yes, Delete
+                  Yes
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(false)}
-                  className="btn btn-secondary"
+                  className="btn btn-secondary report-action-btn"
                   id="cancel-delete-entry-btn"
-                  style={{ padding: '6px 12px', fontSize: '0.8rem' }}
                 >
                   Cancel
                 </button>
@@ -342,15 +332,16 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
           </div>
 
           {report && (
-            <>
+            <div className="report-footer-right">
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="btn btn-secondary"
+                className="btn btn-secondary report-action-btn"
                 id="copy-report-link-btn"
               >
-                {copied ? <Check size={16} color="var(--emerald)" /> : <ExternalLink size={16} />}
-                <span>{copied ? 'Link Copied!' : 'Copy Direct Link'}</span>
+                {copied ? <Check size={14} color="var(--emerald)" /> : <ExternalLink size={14} />}
+                <span className="hide-on-small">{copied ? 'Link Copied!' : 'Copy Direct Link'}</span>
+                <span className="show-on-small">{copied ? 'Copied!' : 'Copy'}</span>
               </button>
 
               <a
@@ -358,13 +349,14 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary report-action-btn"
                 id="download-report-btn"
               >
-                <Download size={16} />
-                <span>Download Report</span>
+                <Download size={14} />
+                <span className="hide-on-small">Download Report</span>
+                <span className="show-on-small">Download</span>
               </a>
-            </>
+            </div>
           )}
         </div>
       </div>
