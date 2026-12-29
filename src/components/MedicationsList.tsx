@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Medication } from '@/types';
 import { Plus, Pencil, Trash2, X, CheckCircle2, PauseCircle, Ban, Pill } from 'lucide-react';
+import DeletePinModal from '@/components/DeletePinModal';
 
 interface MedicationsListProps {
   medications: Medication[];
@@ -37,7 +38,7 @@ export default function MedicationsList({
   const [form, setForm] = useState<Omit<Medication, 'id'>>(EMPTY_FORM);
   const [errorMsg, setErrorMsg] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [pendingDeleteMed, setPendingDeleteMed] = useState<Medication | null>(null);
 
   const canEdit = typeof onSaveMedications === 'function';
 
@@ -136,7 +137,7 @@ export default function MedicationsList({
     try {
       const updated = medications.filter((m) => m.id !== id);
       await onSaveMedications(updated);
-      setConfirmDeleteId(null);
+      setPendingDeleteMed(null);
     } finally {
       setIsSaving(false);
     }
@@ -339,88 +340,49 @@ export default function MedicationsList({
                     flexWrap: 'wrap'
                   }}
                 >
-                  {confirmDeleteId === med.id ? (
-                    <>
-                      <span
-                        style={{
-                          fontSize: '0.8rem',
-                          color: 'var(--rose)',
-                          fontWeight: 600,
-                          marginRight: 'auto'
-                        }}
-                      >
-                        Delete permanently?
-                      </span>
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      style={{
+                        padding: '5px 12px',
+                        fontSize: '0.8rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px'
+                      }}
+                      onClick={() => openEditModal(med)}
+                    >
+                      <Pencil size={13} /> Edit
+                    </button>
+                    {med.status !== 'discontinued' && (
                       <button
                         type="button"
                         className="btn btn-secondary"
                         style={{ padding: '5px 12px', fontSize: '0.8rem' }}
-                        onClick={() => setConfirmDeleteId(null)}
-                        disabled={isSaving}
+                        onClick={() => handleToggleStatus(med)}
                       >
-                        Cancel
+                        {med.status === 'active' ? 'Pause' : 'Resume'}
                       </button>
-                      <button
-                        type="button"
-                        className="btn"
-                        style={{
-                          padding: '5px 12px',
-                          fontSize: '0.8rem',
-                          background: 'var(--rose)',
-                          color: '#fff',
-                          borderRadius: 'var(--radius-sm)'
-                        }}
-                        onClick={() => handleDelete(med.id)}
-                        disabled={isSaving}
-                      >
-                        Delete
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        style={{
-                          padding: '5px 12px',
-                          fontSize: '0.8rem',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px'
-                        }}
-                        onClick={() => openEditModal(med)}
-                      >
-                        <Pencil size={13} /> Edit
-                      </button>
-                      {med.status !== 'discontinued' && (
-                        <button
-                          type="button"
-                          className="btn btn-secondary"
-                          style={{ padding: '5px 12px', fontSize: '0.8rem' }}
-                          onClick={() => handleToggleStatus(med)}
-                        >
-                          {med.status === 'active' ? 'Pause' : 'Resume'}
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        style={{
-                          padding: '5px 10px',
-                          fontSize: '0.8rem',
-                          color: 'var(--rose)',
-                          marginLeft: 'auto',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px'
-                        }}
-                        onClick={() => setConfirmDeleteId(med.id)}
-                        aria-label={`Delete ${med.name}`}
-                      >
-                        <Trash2 size={13} /> Delete
-                      </button>
-                    </>
-                  )}
+                    )}
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      style={{
+                        padding: '5px 10px',
+                        fontSize: '0.8rem',
+                        color: 'var(--rose)',
+                        marginLeft: 'auto',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}
+                      onClick={() => setPendingDeleteMed(med)}
+                      aria-label={`Delete ${med.name}`}
+                    >
+                      <Trash2 size={13} /> Delete
+                    </button>
+                  </>
                 </div>
               )}
             </div>
@@ -674,6 +636,19 @@ export default function MedicationsList({
           </div>
         </div>
       )}
+
+      {/* 4-Digit PIN Gate for Medication Deletion */}
+      <DeletePinModal
+        isOpen={Boolean(pendingDeleteMed)}
+        title="Delete Medication"
+        itemName={pendingDeleteMed?.name}
+        onCancel={() => setPendingDeleteMed(null)}
+        onConfirm={async () => {
+          if (pendingDeleteMed) {
+            await handleDelete(pendingDeleteMed.id);
+          }
+        }}
+      />
     </div>
   );
 }

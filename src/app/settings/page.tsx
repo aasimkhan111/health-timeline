@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, Plus, FolderPlus, Settings, Menu, Users, UserPlus, Check, Pencil, Trash2 } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
+import DeletePinModal from '@/components/DeletePinModal';
 import {
   getHealthData,
   getLocalHealthData,
@@ -41,7 +42,8 @@ export default function SettingsPage() {
   const [activeProfileId, setActiveProfileIdState] = useState<string>('default');
   const [showProfileForm, setShowProfileForm] = useState(false);
   const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
-  const [confirmDeleteProfileId, setConfirmDeleteProfileId] = useState<string | null>(null);
+  const [pendingDeleteProfile, setPendingDeleteProfile] = useState<ProfileSummary | null>(null);
+  const [pendingDeleteCategory, setPendingDeleteCategory] = useState<CategoryItem | null>(null);
   const [isProfileSaving, setIsProfileSaving] = useState(false);
   const [profileName, setProfileName] = useState('');
   const [profileAge, setProfileAge] = useState('30');
@@ -160,7 +162,7 @@ export default function SettingsPage() {
     setProfileAge('30');
     setProfileGender('Female');
     setProfileBloodGroup('O+');
-    setConfirmDeleteProfileId(null);
+    setPendingDeleteProfile(null);
     setShowProfileForm(true);
   };
 
@@ -170,7 +172,7 @@ export default function SettingsPage() {
     setProfileAge(String(p.age));
     setProfileGender(p.gender);
     setProfileBloodGroup(p.bloodGroup);
-    setConfirmDeleteProfileId(null);
+    setPendingDeleteProfile(null);
     setShowProfileForm(true);
   };
 
@@ -213,7 +215,7 @@ export default function SettingsPage() {
       const result = await deleteProfile(profileId);
       if (result.success) {
         setProfiles(result.remaining);
-        setConfirmDeleteProfileId(null);
+        setPendingDeleteProfile(null);
         if (editingProfileId === profileId) {
           resetProfileForm();
         }
@@ -457,7 +459,6 @@ export default function SettingsPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {profiles.map((p) => {
                     const isActive = p.id === activeProfileId;
-                    const isConfirmingDelete = confirmDeleteProfileId === p.id;
                     const canDelete = profiles.length > 1;
                     return (
                       <div
@@ -482,122 +483,81 @@ export default function SettingsPage() {
                           </div>
                         </div>
 
-                        {isConfirmingDelete ? (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--rose)' }}>
-                              Delete?
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          {isActive ? (
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '4px',
+                              fontSize: '0.72rem',
+                              fontWeight: 700,
+                              padding: '4px 9px',
+                              borderRadius: '999px',
+                              background: 'var(--primary)',
+                              color: '#fff'
+                            }}>
+                              <Check size={12} />
+                              Active
                             </span>
+                          ) : (
                             <button
                               type="button"
-                              onClick={() => setConfirmDeleteProfileId(null)}
-                              disabled={isProfileSaving}
+                              onClick={() => handleSwitchProfile(p.id)}
                               style={{
-                                padding: '4px 10px',
-                                fontSize: '0.74rem',
-                                borderRadius: 'var(--radius-sm)',
-                                border: '1px solid var(--border-subtle)',
-                                background: 'var(--bg-card)',
-                                color: 'var(--text-primary)',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              Cancel
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteProfile(p.id)}
-                              disabled={isProfileSaving}
-                              style={{
-                                padding: '4px 10px',
-                                fontSize: '0.74rem',
-                                fontWeight: 700,
-                                borderRadius: 'var(--radius-sm)',
-                                border: '1px solid var(--rose)',
-                                background: 'var(--rose)',
-                                color: '#fff',
-                                cursor: 'pointer'
-                              }}
-                            >
-                              Yes
-                            </button>
-                          </div>
-                        ) : (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            {isActive ? (
-                              <span style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                                fontSize: '0.72rem',
-                                fontWeight: 700,
-                                padding: '4px 9px',
-                                borderRadius: '999px',
-                                background: 'var(--primary)',
-                                color: '#fff'
-                              }}>
-                                <Check size={12} />
-                                Active
-                              </span>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => handleSwitchProfile(p.id)}
-                                style={{
-                                  padding: '5px 10px',
-                                  fontSize: '0.76rem',
-                                  fontWeight: 600,
-                                  borderRadius: 'var(--radius-sm)',
-                                  border: '1px solid var(--border-subtle)',
-                                  background: 'var(--bg-card)',
-                                  cursor: 'pointer',
-                                  color: 'var(--text-primary)'
-                                }}
-                              >
-                                Switch
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => handleEditProfile(p)}
-                              aria-label={`Edit ${p.name}`}
-                              title="Edit profile"
-                              style={{
-                                padding: '5px',
+                                padding: '5px 10px',
+                                fontSize: '0.76rem',
+                                fontWeight: 600,
                                 borderRadius: 'var(--radius-sm)',
                                 border: '1px solid var(--border-subtle)',
                                 background: 'var(--bg-card)',
                                 cursor: 'pointer',
-                                color: 'var(--text-secondary)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
+                                color: 'var(--text-primary)'
                               }}
                             >
-                              <Pencil size={14} />
+                              Switch
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteProfileId(p.id)}
-                              disabled={!canDelete}
-                              aria-label={`Delete ${p.name}`}
-                              title={canDelete ? 'Delete profile' : 'At least one profile is required'}
-                              style={{
-                                padding: '5px',
-                                borderRadius: 'var(--radius-sm)',
-                                border: '1px solid var(--rose-border)',
-                                background: 'var(--rose-bg)',
-                                cursor: canDelete ? 'pointer' : 'not-allowed',
-                                opacity: canDelete ? 1 : 0.4,
-                                color: 'var(--rose)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
-                              }}
-                            >
-                              <Trash2 size={14} />
-                            </button>
-                          </div>
-                        )}
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleEditProfile(p)}
+                            aria-label={`Edit ${p.name}`}
+                            title="Edit profile"
+                            style={{
+                              padding: '5px',
+                              borderRadius: 'var(--radius-sm)',
+                              border: '1px solid var(--border-subtle)',
+                              background: 'var(--bg-card)',
+                              cursor: 'pointer',
+                              color: 'var(--text-secondary)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center'
+                            }}
+                          >
+                            <Pencil size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingDeleteProfile(p)}
+                            disabled={!canDelete}
+                            aria-label={`Delete ${p.name}`}
+                            title={canDelete ? 'Delete profile' : 'At least one profile is required'}
+                            style={{
+                              padding: '5px',
+                              borderRadius: 'var(--radius-sm)',
+                              border: '1px solid var(--rose-border)',
+                              background: 'var(--rose-bg)',
+                              cursor: canDelete ? 'pointer' : 'not-allowed',
+                              opacity: canDelete ? 1 : 0.4,
+                              color: 'var(--rose)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center'
+                            }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
                       </div>
                     );
                   })}
@@ -763,7 +723,7 @@ export default function SettingsPage() {
                             padding: '5px',
                             borderRadius: 'var(--radius-sm)',
                             border: '1px solid var(--border-subtle)',
-                            background: '#fff',
+                            background: 'var(--bg-card)',
                             cursor: 'pointer',
                             color: 'var(--text-secondary)',
                             display: 'flex',
@@ -775,7 +735,7 @@ export default function SettingsPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDeleteCategory(cat.id)}
+                          onClick={() => setPendingDeleteCategory(cat)}
                           aria-label={`Delete ${cat.label}`}
                           style={{
                             padding: '5px',
@@ -800,6 +760,38 @@ export default function SettingsPage() {
           </div>
         </main>
       </div>
+
+      {/* 4-Digit PIN Gate for Patient Profile Deletion */}
+      <DeletePinModal
+        isOpen={Boolean(pendingDeleteProfile)}
+        title="Delete Patient Profile"
+        itemName={pendingDeleteProfile?.name}
+        description={
+          pendingDeleteProfile
+            ? `Enter the 4-digit PIN to permanently delete "${pendingDeleteProfile.name}" and all its timeline entries & medications.`
+            : undefined
+        }
+        onCancel={() => setPendingDeleteProfile(null)}
+        onConfirm={async () => {
+          if (pendingDeleteProfile) {
+            await handleDeleteProfile(pendingDeleteProfile.id);
+          }
+        }}
+      />
+
+      {/* 4-Digit PIN Gate for Report Category Deletion */}
+      <DeletePinModal
+        isOpen={Boolean(pendingDeleteCategory)}
+        title="Delete Category"
+        itemName={pendingDeleteCategory?.label}
+        onCancel={() => setPendingDeleteCategory(null)}
+        onConfirm={async () => {
+          if (pendingDeleteCategory) {
+            await handleDeleteCategory(pendingDeleteCategory.id);
+            setPendingDeleteCategory(null);
+          }
+        }}
+      />
     </div>
   );
 }

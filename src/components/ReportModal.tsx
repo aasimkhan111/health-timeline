@@ -12,8 +12,11 @@ import {
   Check,
   FileText,
   Pencil,
-  Trash2
+  Trash2,
+  Loader2,
+  AlertTriangle
 } from 'lucide-react';
+import DeletePinModal from '@/components/DeletePinModal';
 
 function formatDisplayDate(dateStr: string): string {
   const isoMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
@@ -33,7 +36,7 @@ interface ReportModalProps {
   event?: TimelineEvent | null;
   onClose: () => void;
   onEdit?: () => void;
-  onDelete?: () => void;
+  onDelete?: () => Promise<void> | void;
 }
 
 export default function ReportModal({ report, event = null, onClose, onEdit, onDelete }: ReportModalProps) {
@@ -41,6 +44,9 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
   const [copied, setCopied] = useState<boolean>(false);
   const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
   const [showNotesPopup, setShowNotesPopup] = useState<boolean>(false);
+  const [isFileLoading, setIsFileLoading] = useState<boolean>(Boolean(report));
+  const [hasFileError, setHasFileError] = useState<boolean>(false);
+  const [retryKey, setRetryKey] = useState<number>(0);
 
   const isOpen = Boolean(report || event);
 
@@ -51,10 +57,28 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
   }, [report, event]);
 
   useEffect(() => {
+    if (!report) {
+      setIsFileLoading(false);
+      setHasFileError(false);
+      return;
+    }
+    setIsFileLoading(true);
+    setHasFileError(false);
+    // Safety fallback: never leave overlay stuck forever on browsers that skip iframe onLoad
+    const fallbackTimer = setTimeout(() => {
+      setIsFileLoading(false);
+    }, 12000);
+    return () => clearTimeout(fallbackTimer);
+  }, [report?.id, report?.fileUrl, retryKey]);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (confirmDelete) {
+          return;
+        }
         if (showNotesPopup) {
           setShowNotesPopup(false);
         } else {
@@ -64,7 +88,7 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose, showNotesPopup]);
+  }, [isOpen, onClose, showNotesPopup, confirmDelete]);
 
   if (!isOpen) return null;
 
@@ -201,23 +225,93 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                 </div>
               )}
 
+              {isFileLoading && !hasFileError && (
+                <div className="file-loader-overlay" role="status" aria-live="polite">
+                  <div className="file-loader-card">
+                    <Loader2 size={28} color="#60a5fa" className="file-loader-spinner" />
+                    <div>
+                      <div className="file-loader-title">
+                        {isPdf ? 'Loading PDF report...' : 'Loading report image...'}
+                      </div>
+                      <div className="file-loader-sub">
+                        Please wait a moment
+                      </div>
+                    </div>
+                    <div className="file-loader-skeleton" aria-hidden="true">
+                      <div className="file-loader-bar" style={{ width: '92%' }} />
+                      <div className="file-loader-bar" style={{ width: '76%' }} />
+                      <div className="file-loader-bar" style={{ width: '85%' }} />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {hasFileError && (
+                <div className="file-error-box">
+                  <AlertTriangle size={28} color="#fbbf24" />
+                  <div style={{ fontSize: '0.92rem', fontWeight: 700 }}>
+                    Could not preview this file
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: '#94a3b8', maxWidth: '280px' }}>
+                    You can retry loading it or open/download it directly.
+                  </div>
+                  <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setRetryKey((k) => k + 1)}
+                    >
+                      Retry
+                    </button>
+                    <a
+                      href={report.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      Open File
+                    </a>
+                  </div>
+                </div>
+              )}
+
               {isPdf ? (
                 <iframe
+                  key={`${report.id}-${retryKey}`}
                   src={`${report.fileUrl}#view=FitH`}
                   title={displayTitle}
                   width="100%"
                   height="100%"
-                  style={{ border: 'none', width: '100%', height: '100%' }}
+                  onLoad={() => setIsFileLoading(false)}
+                  onError={() => {
+                    setIsFileLoading(false);
+                    setHasFileError(true);
+                  }}
+                  style={{
+                    border: 'none',
+                    width: '100%',
+                    height: '100%',
+                    opacity: isFileLoading ? 0 : 1,
+                    transition: 'opacity 0.25s ease'
+                  }}
                 />
               ) : (
                 <div style={{ overflow: 'auto', width: '100%', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', padding: '12px' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
+                    key={`${report.id}-${retryKey}`}
                     src={report.fileUrl}
                     alt={displayTitle}
+                    onLoad={() => setIsFileLoading(false)}
+                    onError={() => {
+                      setIsFileLoading(false);
+                      setHasFileError(true);
+                    }}
                     style={{
                       transform: `scale(${zoomLevel})`,
                       transformOrigin: 'top center',
-                      transition: 'transform 0.15s ease-out',
+                      transition: 'transform 0.15s ease-out, opacity 0.25s ease',
+                      opacity: isFileLoading ? 0 : 1,
                       maxWidth: '100%',
                       borderRadius: 'var(--radius-md)',
                       boxShadow: '0 8px 30px rgba(0, 0, 0, 0.4)'
@@ -282,7 +376,7 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                 <span>Edit</span>
               </button>
             )}
-            {onDelete && !confirmDelete && (
+            {onDelete && (
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
@@ -297,37 +391,6 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
                 <Trash2 size={14} />
                 <span>Delete</span>
               </button>
-            )}
-            {onDelete && confirmDelete && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--rose)' }}>
-                  Delete?
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setConfirmDelete(false);
-                    onDelete();
-                  }}
-                  className="btn btn-secondary report-action-btn"
-                  id="confirm-delete-entry-btn"
-                  style={{
-                    color: '#fff',
-                    borderColor: 'var(--rose)',
-                    background: 'var(--rose)'
-                  }}
-                >
-                  Yes
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmDelete(false)}
-                  className="btn btn-secondary report-action-btn"
-                  id="cancel-delete-entry-btn"
-                >
-                  Cancel
-                </button>
-              </div>
             )}
           </div>
 
@@ -475,6 +538,20 @@ export default function ReportModal({ report, event = null, onClose, onEdit, onD
           </div>
         </div>
       )}
+
+      {/* 4-Digit PIN Gate for Entry Deletion */}
+      <DeletePinModal
+        isOpen={Boolean(onDelete && confirmDelete)}
+        title="Delete Medical Entry"
+        itemName={displayTitle}
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={async () => {
+          if (onDelete) {
+            await onDelete();
+          }
+          setConfirmDelete(false);
+        }}
+      />
     </div>
   );
 }

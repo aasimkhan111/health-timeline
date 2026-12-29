@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { X, Plus, Loader2, FileText, Camera, AlertCircle, Eye, Trash2 } from 'lucide-react';
 import { TimelineEvent, MedicalReport, ReportCategory } from '@/types';
 import { uploadReportFile } from '@/lib/storage';
+import DeletePinModal from '@/components/DeletePinModal';
 
 interface AddEventModalProps {
   isOpen: boolean;
@@ -37,6 +38,7 @@ export default function AddEventModal({
   const [nextFollowupDate, setNextFollowupDate] = useState('');
 
   const [file, setFile] = useState<File | null>(null);
+  const [pendingDeleteReport, setPendingDeleteReport] = useState<MedicalReport | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadStatus, setUploadStatus] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -501,7 +503,7 @@ export default function AddEventModal({
                           <button
                             type="button"
                             className="btn btn-secondary"
-                            onClick={() => onDeleteAttachedReport(rep.id)}
+                            onClick={() => setPendingDeleteReport(rep)}
                             style={{
                               padding: '5px 10px',
                               fontSize: '0.78rem',
@@ -577,6 +579,20 @@ export default function AddEventModal({
           </div>
         </form>
       </div>
+
+      {/* 4-Digit PIN Gate for Attached File Deletion */}
+      <DeletePinModal
+        isOpen={Boolean(pendingDeleteReport)}
+        title="Delete Attached File"
+        itemName={pendingDeleteReport?.title}
+        onCancel={() => setPendingDeleteReport(null)}
+        onConfirm={async () => {
+          if (pendingDeleteReport && onDeleteAttachedReport) {
+            await onDeleteAttachedReport(pendingDeleteReport.id);
+          }
+          setPendingDeleteReport(null);
+        }}
+      />
     </div>
   );
 }
