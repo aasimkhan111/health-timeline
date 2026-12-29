@@ -230,7 +230,6 @@ export default function TimelineView({
           </div>
           <div>
             <h2 className="timeline-main-heading">Treatment Timeline</h2>
-            <p className="timeline-sub-heading">Complete journey of your mom&apos;s treatment at a glance</p>
           </div>
         </div>
 

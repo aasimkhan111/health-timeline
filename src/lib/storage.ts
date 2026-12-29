@@ -99,6 +99,21 @@ export function getProfiles(): ProfileSummary[] {
   return [defaultProfile];
 }
 
+export function getLocalHealthData(profileIdOverride?: string): HealthRecordStore | null {
+  if (typeof window === 'undefined') return null;
+  const activeId = profileIdOverride || getActiveProfileId();
+  const key = activeId === 'default' ? LOCAL_STORAGE_KEY : `${PROFILE_DATA_PREFIX}${activeId}`;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      return JSON.parse(raw) as HealthRecordStore;
+    }
+  } catch {
+    // ignore corrupt cache
+  }
+  return null;
+}
+
 export async function syncProfiles(): Promise<ProfileSummary[]> {
   const local = getProfiles();
   if (typeof window === 'undefined' || !supabase) return local;
@@ -110,20 +125,15 @@ export async function syncProfiles(): Promise<ProfileSummary[]> {
       .order('updated_at', { ascending: true });
 
     if (!error && rows && rows.length > 0) {
-      const mergedMap = new Map<string, ProfileSummary>();
-      local.forEach((p) => mergedMap.set(p.id, p));
-      rows.forEach((r) => {
-        mergedMap.set(r.id, {
-          id: r.id,
-          name: r.name,
-          age: r.age,
-          gender: r.gender,
-          bloodGroup: r.blood_group
-        });
-      });
-      const merged = Array.from(mergedMap.values());
-      localStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(merged));
-      return merged;
+      const synced: ProfileSummary[] = rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        age: r.age,
+        gender: r.gender,
+        bloodGroup: r.blood_group
+      }));
+      localStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(synced));
+      return synced;
     }
   } catch (e) {
     console.error('Supabase syncProfiles error:', e);
@@ -174,6 +184,135 @@ export async function createProfile(input: {
   }
 
   return newProfile;
+}
+
+export async function updateProfile(
+  profileId: string,
+  input: {
+    name: string;
+    age: number;
+    gender: string;
+    bloodGroup: string;
+  }
+): Promise<ProfileSummary | null> {
+  if (typeof window === 'undefined') return null;
+
+  const trimmedName = input.name.trim();
+  if (!trimmedName) return null;
+
+  const safeAge = Number(input.age) > 0 ? Number(input.age) : 30;
+  const safeGender = input.gender || 'Female';
+  const safeBloodGroup = input.bloodGroup || 'O+';
+
+  const profiles = getProfiles();
+  const exists = profiles.some((p) => p.id === profileId);
+  if (!exists) return null;
+
+  const updatedProfile: ProfileSummary = {
+    id: profileId,
+    name: trimmedName,
+    age: safeAge,
+    gender: safeGender,
+    bloodGroup: safeBloodGroup
+  };
+
+  const updatedProfiles = profiles.map((p) =>
+    p.id === profileId ? updatedProfile : p
+  );
+  localStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(updatedProfiles));
+
+  // Keep embedded patient info inside that profile's store in sync without touching records
+  const currentStore = getLocalHealthData(profileId) || (await getHealthData(profileId));
+  const updatedStore: HealthRecordStore = {
+    ...currentStore,
+    patient: {
+      ...currentStore.patient,
+      name: trimmedName,
+      age: safeAge,
+      gender: safeGender,
+      bloodGroup: safeBloodGroup
+    },
+    lastUpdated: new Date().toISOString()
+  };
+
+  const dataKey =
+    profileId === 'default' ? LOCAL_STORAGE_KEY : `${PROFILE_DATA_PREFIX}${profileId}`;
+  localStorage.setItem(dataKey, JSON.stringify(updatedStore));
+
+  if (supabase) {
+    try {
+      const categories = getLocalCategoriesForProfile(profileId);
+      const { error } = await supabase.from('profiles').upsert({
+        id: profileId,
+        name: updatedProfile.name,
+        age: updatedProfile.age,
+        gender: updatedProfile.gender,
+        blood_group: updatedProfile.bloodGroup,
+        data: updatedStore,
+        categories,
+        updated_at: new Date().toISOString()
+      });
+      if (error) console.error('Supabase updateProfile error:', error);
+    } catch (e) {
+      console.error('Supabase updateProfile error:', e);
+    }
+  } else if (profileId === 'default') {
+    try {
+      await fetch('/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedStore)
+      });
+    } catch {
+      // ignore offline error
+    }
+  }
+
+  return updatedProfile;
+}
+
+export async function deleteProfile(
+  profileId: string
+): Promise<{ success: boolean; remaining: ProfileSummary[]; nextActiveId: string }> {
+  if (typeof window === 'undefined') {
+    return { success: false, remaining: [], nextActiveId: 'default' };
+  }
+
+  const profiles = getProfiles();
+  if (profiles.length <= 1) {
+    return { success: false, remaining: profiles, nextActiveId: profiles[0]?.id || 'default' };
+  }
+
+  const remaining = profiles.filter((p) => p.id !== profileId);
+  if (remaining.length === profiles.length) {
+    return { success: false, remaining: profiles, nextActiveId: getActiveProfileId() };
+  }
+
+  localStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(remaining));
+  if (profileId === 'default') {
+    localStorage.removeItem(LOCAL_STORAGE_KEY);
+  } else {
+    localStorage.removeItem(`${PROFILE_DATA_PREFIX}${profileId}`);
+  }
+  localStorage.removeItem(`${CATEGORIES_STORAGE_PREFIX}${profileId}`);
+
+  const currentActiveId = getActiveProfileId();
+  const nextActiveId =
+    currentActiveId === profileId ? remaining[0].id : currentActiveId;
+  if (currentActiveId === profileId) {
+    setActiveProfileId(nextActiveId);
+  }
+
+  if (supabase) {
+    try {
+      const { error } = await supabase.from('profiles').delete().eq('id', profileId);
+      if (error) console.error('Supabase deleteProfile error:', error);
+    } catch (e) {
+      console.error('Supabase deleteProfile error:', e);
+    }
+  }
+
+  return { success: true, remaining, nextActiveId };
 }
 
 export function getLocalCategoriesForProfile(profileId: string): CategoryItem[] {
@@ -445,4 +584,23 @@ export async function uploadReportFile(
     reader.onerror = () => resolve(null);
     reader.readAsDataURL(file);
   });
+}
+
+export async function deleteReportFile(fileUrl?: string | null): Promise<boolean> {
+  if (!fileUrl || typeof window === 'undefined') return false;
+
+  // Match Google Drive proxy URL: /api/files/<fileId>
+  const driveMatch = /\/api\/files\/([a-zA-Z0-9_-]+)/.exec(fileUrl);
+  if (driveMatch) {
+    const fileId = driveMatch[1];
+    try {
+      const res = await fetch(`/api/files/${fileId}`, { method: 'DELETE' });
+      return res.ok;
+    } catch (error) {
+      console.error('Failed to delete Google Drive file:', error);
+      return false;
+    }
+  }
+
+  return false;
 }

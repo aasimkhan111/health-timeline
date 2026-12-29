@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   Activity,
   Calendar,
+  CalendarDays,
   FileText,
   Pill,
   Share2,
@@ -141,6 +142,19 @@ export default function Sidebar({
               {medicationsCount}
             </span>
           </button>
+
+          <Link
+            href="/calendar"
+            className="sidebar-nav-item"
+            onClick={onClose}
+            id="sidebar-link-calendar"
+            style={{ textDecoration: 'none' }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <CalendarDays size={18} color="var(--indigo)" />
+              <span>Calendar</span>
+            </div>
+          </Link>
 
           <div className="sidebar-nav-section-title" style={{ marginTop: '22px' }}>
             QUICK SHARE

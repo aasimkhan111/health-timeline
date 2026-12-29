@@ -11,7 +11,9 @@ import ShareModal from '@/components/ShareModal';
 import Sidebar from '@/components/Sidebar';
 import {
   getHealthData,
+  getLocalHealthData,
   saveHealthData,
+  deleteReportFile,
   getProfiles,
   syncProfiles,
   getActiveProfileId,
@@ -22,12 +24,25 @@ import {
   ProfileSummary,
   CategoryItem
 } from '@/lib/storage';
-import { HealthRecordStore, TimelineEvent, MedicalReport } from '@/types';
-import { initialHealthData } from '@/data/initialData';
-import { CheckCircle2 } from 'lucide-react';
+import { HealthRecordStore, TimelineEvent, MedicalReport, PatientProfile } from '@/types';
+import { CheckCircle2, Loader2 } from 'lucide-react';
+
+const EMPTY_PATIENT: PatientProfile = {
+  name: 'Loading...',
+  relationship: 'Self',
+  age: 0,
+  gender: '',
+  bloodGroup: '',
+  chronicConditions: [],
+  allergies: [],
+  emergencyContact: { name: '', relation: '', phone: '' },
+  primaryPhysician: { name: '', phone: '', clinic: '' },
+  notes: ''
+};
 
 export default function HomePage() {
-  const [data, setData] = useState<HealthRecordStore>(initialHealthData);
+  const [data, setData] = useState<HealthRecordStore | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'timeline' | 'reports' | 'medications'>('timeline');
   const [selectedReport, setSelectedReport] = useState<MedicalReport | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<TimelineEvent | null>(null);
@@ -46,22 +61,47 @@ export default function HomePage() {
   };
 
   useEffect(() => {
+    let cancelled = false;
     const currentId = getActiveProfileId();
-    setProfiles(getProfiles());
+    const localProfiles = getProfiles();
+    setProfiles(localProfiles);
     setActiveProfileIdState(currentId);
     setCategories(getLocalCategoriesForProfile(currentId));
 
+    // Paint cached real data for this profile immediately (never flash mock initialHealthData)
+    const cachedStore = getLocalHealthData(currentId);
+    if (cachedStore) {
+      setData(cachedStore);
+      setIsLoading(false);
+    }
+
     async function load() {
-      const [records, syncedProfiles, syncedCats] = await Promise.all([
-        getHealthData(currentId),
-        syncProfiles(),
-        syncCategoriesForProfile(currentId)
-      ]);
-      setData(records);
+      const syncedProfiles = await syncProfiles();
+      if (cancelled) return;
       setProfiles(syncedProfiles);
+
+      // If active profile was deleted elsewhere, switch cleanly to the first available profile
+      let targetId = currentId;
+      if (syncedProfiles.length > 0 && !syncedProfiles.some((p) => p.id === currentId)) {
+        targetId = syncedProfiles[0].id;
+        setActiveProfileId(targetId);
+        setActiveProfileIdState(targetId);
+      }
+
+      const [records, syncedCats] = await Promise.all([
+        getHealthData(targetId),
+        syncCategoriesForProfile(targetId)
+      ]);
+      if (cancelled) return;
+      setData(records);
       setCategories(syncedCats);
+      setIsLoading(false);
     }
     load();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleSwitchProfile = async (profileId: string) => {
@@ -71,15 +111,24 @@ export default function HomePage() {
     setSelectedEvent(null);
     setSelectedReport(null);
 
+    const cached = getLocalHealthData(profileId);
+    if (cached) {
+      setData(cached);
+    } else {
+      setIsLoading(true);
+    }
+
     const [records, syncedCats] = await Promise.all([
       getHealthData(profileId),
       syncCategoriesForProfile(profileId)
     ]);
     setData(records);
     setCategories(syncedCats);
+    setIsLoading(false);
   };
 
   const handleAddEvent = async (newEvent: TimelineEvent, newReport?: MedicalReport) => {
+    if (!data) return;
     const updatedReports = newReport ? [newReport, ...data.reports] : data.reports;
     const updatedTimeline = [newEvent, ...data.timeline];
 
@@ -96,6 +145,7 @@ export default function HomePage() {
   };
 
   const handleUpdateEvent = async (updatedEvent: TimelineEvent, newReport?: MedicalReport) => {
+    if (!data) return;
     const updatedTimeline = data.timeline.map((ev) =>
       ev.id === updatedEvent.id ? updatedEvent : ev
     );
@@ -129,6 +179,7 @@ export default function HomePage() {
   };
 
   const handleOpenEditFromPreview = () => {
+    if (!data) return;
     const targetEvent =
       selectedEvent ||
       (selectedReport
@@ -144,6 +195,7 @@ export default function HomePage() {
   };
 
   const handleDeleteFromPreview = async () => {
+    if (!data) return;
     const targetEvent =
       selectedEvent ||
       (selectedReport
@@ -162,6 +214,7 @@ export default function HomePage() {
           (ev) => !ev.attachedReportIds?.some((id) => reportIdsToDelete.has(id))
         );
 
+    const reportsToDelete = data.reports.filter((rep) => reportIdsToDelete.has(rep.id));
     const updatedReports = data.reports.filter((rep) => !reportIdsToDelete.has(rep.id));
 
     const updatedData: HealthRecordStore = {
@@ -174,9 +227,17 @@ export default function HomePage() {
     setData(updatedData);
     setSelectedReport(null);
     setSelectedEvent(null);
-    await saveHealthData(updatedData, activeProfileId);
-    showToast('Entry deleted!');
+    await Promise.all([
+      saveHealthData(updatedData, activeProfileId),
+      ...reportsToDelete.map((rep) => deleteReportFile(rep.fileUrl))
+    ]);
+    showToast('Entry & Drive file deleted!');
   };
+
+  const safePatient = data?.patient || EMPTY_PATIENT;
+  const safeReports = data?.reports || [];
+  const safeTimeline = data?.timeline || [];
+  const safeMedications = data?.medications || [];
 
   return (
     <div className="app-shell">
@@ -190,10 +251,10 @@ export default function HomePage() {
           setIsAddModalOpen(true);
         }}
         onOpenShareModal={() => setIsShareModalOpen(true)}
-        patient={data.patient}
-        reportsCount={data.reports.length}
-        timelineCount={data.timeline.length}
-        medicationsCount={data.medications.filter((m) => m.status === 'active').length}
+        patient={safePatient}
+        reportsCount={safeReports.length}
+        timelineCount={safeTimeline.length}
+        medicationsCount={safeMedications.filter((m) => m.status === 'active').length}
         selectedCategory="all"
         onSelectCategory={() => {}}
         reportCategories={categories}
@@ -210,7 +271,7 @@ export default function HomePage() {
             setIsAddModalOpen(true);
           }}
           onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
-          patientName={data.patient.name}
+          patientName={safePatient.name}
         />
 
         <main className="app-container main-page-container">
@@ -221,67 +282,76 @@ export default function HomePage() {
             </div>
           )}
 
-          {activeTab === 'timeline' && (
-            <TimelineView
-              events={data.timeline}
-              reports={data.reports}
-              onSelectEntry={(event, report) => {
-                setSelectedEvent(event);
-                setSelectedReport(report);
-              }}
-              categories={categories}
-            />
-          )}
-
-          {activeTab === 'reports' && (
-            <div className="section-card-shell">
-              <div className="section-card-header">
-                <h2 className="section-card-title">All Diagnostic Scans &amp; Reports ({data.reports.length})</h2>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setActiveTab('timeline')}
-                >
-                  ← Back
-                </button>
-              </div>
-              <ReportsGallery
-                reports={data.reports}
-                onSelectReport={(report) => {
-                  const linked = data.timeline.find((ev) => ev.attachedReportIds?.includes(report.id)) || null;
-                  setSelectedEvent(linked);
-                  setSelectedReport(report);
-                }}
-              />
+          {isLoading || !data ? (
+            <div className="section-card-shell" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', minHeight: '220px', color: 'var(--text-muted)' }}>
+              <Loader2 size={20} style={{ animation: 'spin 1s linear infinite' }} />
+              <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Loading health timeline...</span>
             </div>
-          )}
+          ) : (
+            <>
+              {activeTab === 'timeline' && (
+                <TimelineView
+                  events={safeTimeline}
+                  reports={safeReports}
+                  onSelectEntry={(event, report) => {
+                    setSelectedEvent(event);
+                    setSelectedReport(report);
+                  }}
+                  categories={categories}
+                />
+              )}
 
-          {activeTab === 'medications' && (
-            <div className="section-card-shell">
-              <div className="section-card-header">
-                <h2 className="section-card-title">Daily Medications</h2>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setActiveTab('timeline')}
-                >
-                  ← Back to Timeline
-                </button>
-              </div>
-              <MedicationsList
-                medications={data.medications}
-                profileName={data.patient.name}
-                onSaveMedications={async (updatedMeds) => {
-                  const updatedData = {
-                    ...data,
-                    medications: updatedMeds,
-                    lastUpdated: new Date().toISOString()
-                  };
-                  setData(updatedData);
-                  await saveHealthData(updatedData, activeProfileId);
-                }}
-              />
-            </div>
+              {activeTab === 'reports' && (
+                <div className="section-card-shell">
+                  <div className="section-card-header">
+                    <h2 className="section-card-title">All Diagnostic Scans &amp; Reports ({safeReports.length})</h2>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setActiveTab('timeline')}
+                    >
+                      ← Back
+                    </button>
+                  </div>
+                  <ReportsGallery
+                    reports={safeReports}
+                    onSelectReport={(report) => {
+                      const linked = safeTimeline.find((ev) => ev.attachedReportIds?.includes(report.id)) || null;
+                      setSelectedEvent(linked);
+                      setSelectedReport(report);
+                    }}
+                  />
+                </div>
+              )}
+
+              {activeTab === 'medications' && (
+                <div className="section-card-shell">
+                  <div className="section-card-header">
+                    <h2 className="section-card-title">Daily Medications</h2>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setActiveTab('timeline')}
+                    >
+                      ← Back to Timeline
+                    </button>
+                  </div>
+                  <MedicationsList
+                    medications={safeMedications}
+                    profileName={safePatient.name}
+                    onSaveMedications={async (updatedMeds) => {
+                      const updatedData = {
+                        ...data,
+                        medications: updatedMeds,
+                        lastUpdated: new Date().toISOString()
+                      };
+                      setData(updatedData);
+                      await saveHealthData(updatedData, activeProfileId);
+                    }}
+                  />
+                </div>
+              )}
+            </>
           )}
         </main>
 
@@ -306,7 +376,8 @@ export default function HomePage() {
           onAddEvent={handleAddEvent}
           onUpdateEvent={handleUpdateEvent}
           onDeleteAttachedReport={async (reportId) => {
-            if (!editingEvent) return;
+            if (!editingEvent || !data) return;
+            const targetReport = data.reports.find((r) => r.id === reportId);
             const updatedEvent = {
               ...editingEvent,
               attachedReportIds: (editingEvent.attachedReportIds || []).filter((id) => id !== reportId)
@@ -319,11 +390,14 @@ export default function HomePage() {
             };
             setEditingEvent(updatedEvent);
             setData(updatedData);
-            await saveHealthData(updatedData, activeProfileId);
+            await Promise.all([
+              saveHealthData(updatedData, activeProfileId),
+              deleteReportFile(targetReport?.fileUrl)
+            ]);
           }}
           editingEvent={editingEvent}
           existingReports={
-            editingEvent
+            editingEvent && data
               ? data.reports.filter((r) => (editingEvent.attachedReportIds || []).includes(r.id))
               : []
           }
@@ -333,7 +407,7 @@ export default function HomePage() {
         <ShareModal
           isOpen={isShareModalOpen}
           onClose={() => setIsShareModalOpen(false)}
-          patientName={data.patient.name}
+          patientName={safePatient.name}
         />
       </div>
     </div>

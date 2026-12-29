@@ -7,11 +7,14 @@ import { ArrowLeft, Plus, FolderPlus, Settings, Menu, Users, UserPlus, Check, Pe
 import Sidebar from '@/components/Sidebar';
 import {
   getHealthData,
+  getLocalHealthData,
   getProfiles,
   syncProfiles,
   getActiveProfileId,
   setActiveProfileId,
   createProfile,
+  updateProfile,
+  deleteProfile,
   getLocalCategoriesForProfile,
   syncCategoriesForProfile,
   saveCategoriesForProfile,
@@ -37,6 +40,9 @@ export default function SettingsPage() {
   const [profiles, setProfiles] = useState<ProfileSummary[]>([]);
   const [activeProfileId, setActiveProfileIdState] = useState<string>('default');
   const [showProfileForm, setShowProfileForm] = useState(false);
+  const [editingProfileId, setEditingProfileId] = useState<string | null>(null);
+  const [confirmDeleteProfileId, setConfirmDeleteProfileId] = useState<string | null>(null);
+  const [isProfileSaving, setIsProfileSaving] = useState(false);
   const [profileName, setProfileName] = useState('');
   const [profileAge, setProfileAge] = useState('30');
   const [profileGender, setProfileGender] = useState('Female');
@@ -47,15 +53,25 @@ export default function SettingsPage() {
     setProfiles(getProfiles());
     setActiveProfileIdState(currentId);
     setCategories(getLocalCategoriesForProfile(currentId));
+    const cached = getLocalHealthData(currentId);
+    if (cached) setData(cached);
 
     async function load() {
-      const [records, syncedProfiles, syncedCats] = await Promise.all([
-        getHealthData(currentId),
-        syncProfiles(),
-        syncCategoriesForProfile(currentId)
+      const syncedProfiles = await syncProfiles();
+      setProfiles(syncedProfiles);
+
+      let targetId = currentId;
+      if (syncedProfiles.length > 0 && !syncedProfiles.some((p) => p.id === currentId)) {
+        targetId = syncedProfiles[0].id;
+        setActiveProfileId(targetId);
+        setActiveProfileIdState(targetId);
+      }
+
+      const [records, syncedCats] = await Promise.all([
+        getHealthData(targetId),
+        syncCategoriesForProfile(targetId)
       ]);
       setData(records);
-      setProfiles(syncedProfiles);
       setCategories(syncedCats);
     }
     load();
@@ -129,22 +145,85 @@ export default function SettingsPage() {
     setCategories(syncedCats);
   };
 
-  const handleCreateProfile = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!profileName.trim()) return;
-    const created = await createProfile({
-      name: profileName,
-      age: parseInt(profileAge, 10) || 30,
-      gender: profileGender,
-      bloodGroup: profileBloodGroup
-    });
-    setProfiles(getProfiles());
-    await handleSwitchProfile(created.id);
+  const resetProfileForm = () => {
+    setEditingProfileId(null);
     setProfileName('');
     setProfileAge('30');
     setProfileGender('Female');
     setProfileBloodGroup('O+');
     setShowProfileForm(false);
+  };
+
+  const handleOpenCreateProfile = () => {
+    setEditingProfileId(null);
+    setProfileName('');
+    setProfileAge('30');
+    setProfileGender('Female');
+    setProfileBloodGroup('O+');
+    setConfirmDeleteProfileId(null);
+    setShowProfileForm(true);
+  };
+
+  const handleEditProfile = (p: ProfileSummary) => {
+    setEditingProfileId(p.id);
+    setProfileName(p.name);
+    setProfileAge(String(p.age));
+    setProfileGender(p.gender);
+    setProfileBloodGroup(p.bloodGroup);
+    setConfirmDeleteProfileId(null);
+    setShowProfileForm(true);
+  };
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileName.trim()) return;
+    setIsProfileSaving(true);
+    try {
+      if (editingProfileId) {
+        const updated = await updateProfile(editingProfileId, {
+          name: profileName,
+          age: parseInt(profileAge, 10) || 30,
+          gender: profileGender,
+          bloodGroup: profileBloodGroup
+        });
+        setProfiles(getProfiles());
+        if (updated && editingProfileId === activeProfileId) {
+          const fresh = await getHealthData(editingProfileId);
+          setData(fresh);
+        }
+      } else {
+        const created = await createProfile({
+          name: profileName,
+          age: parseInt(profileAge, 10) || 30,
+          gender: profileGender,
+          bloodGroup: profileBloodGroup
+        });
+        setProfiles(getProfiles());
+        await handleSwitchProfile(created.id);
+      }
+      resetProfileForm();
+    } finally {
+      setIsProfileSaving(false);
+    }
+  };
+
+  const handleDeleteProfile = async (profileId: string) => {
+    setIsProfileSaving(true);
+    try {
+      const result = await deleteProfile(profileId);
+      if (result.success) {
+        setProfiles(result.remaining);
+        setConfirmDeleteProfileId(null);
+        if (editingProfileId === profileId) {
+          resetProfileForm();
+        }
+        if (profileId === activeProfileId) {
+          await handleSwitchProfile(result.nextActiveId);
+        }
+      }
+    } finally {
+      setIsProfileSaving(false);
+    }
   };
 
   return (
@@ -226,7 +305,7 @@ export default function SettingsPage() {
                     <button
                       type="button"
                       className="btn btn-primary"
-                      onClick={() => setShowProfileForm(true)}
+                      onClick={handleOpenCreateProfile}
                       style={{ padding: '7px 12px', fontSize: '0.78rem', borderRadius: 'var(--radius-sm)' }}
                       id="settings-add-profile-btn"
                     >
@@ -238,7 +317,7 @@ export default function SettingsPage() {
 
                 {showProfileForm && (
                   <form
-                    onSubmit={handleCreateProfile}
+                    onSubmit={handleSaveProfile}
                     style={{
                       background: 'var(--bg-ice)',
                       border: '1px solid var(--border-subtle)',
@@ -248,8 +327,8 @@ export default function SettingsPage() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '12px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--primary)' }}>
-                      <UserPlus size={16} />
-                      <span>New Patient Profile</span>
+                      {editingProfileId ? <Pencil size={15} /> : <UserPlus size={16} />}
+                      <span>{editingProfileId ? 'Edit Patient Profile' : 'New Patient Profile'}</span>
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
@@ -345,16 +424,15 @@ export default function SettingsPage() {
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                       <button
                         type="button"
-                        onClick={() => {
-                          setShowProfileForm(false);
-                          setProfileName('');
-                        }}
+                        onClick={resetProfileForm}
+                        disabled={isProfileSaving}
                         style={{
                           padding: '7px 14px',
                           fontSize: '0.82rem',
                           borderRadius: 'var(--radius-sm)',
                           border: '1px solid var(--border-subtle)',
-                          background: '#fff',
+                          background: 'var(--bg-card)',
+                          color: 'var(--text-primary)',
                           cursor: 'pointer'
                         }}
                       >
@@ -362,10 +440,15 @@ export default function SettingsPage() {
                       </button>
                       <button
                         type="submit"
+                        disabled={isProfileSaving}
                         className="btn btn-primary"
                         style={{ padding: '7px 16px', fontSize: '0.82rem', borderRadius: 'var(--radius-sm)' }}
                       >
-                        Save &amp; Switch
+                        {isProfileSaving
+                          ? 'Saving...'
+                          : editingProfileId
+                            ? 'Save Changes'
+                            : 'Save & Switch'}
                       </button>
                     </div>
                   </form>
@@ -374,6 +457,8 @@ export default function SettingsPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {profiles.map((p) => {
                     const isActive = p.id === activeProfileId;
+                    const isConfirmingDelete = confirmDeleteProfileId === p.id;
+                    const canDelete = profiles.length > 1;
                     return (
                       <div
                         key={p.id}
@@ -381,51 +466,137 @@ export default function SettingsPage() {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: '8px',
                           padding: '12px 14px',
                           borderRadius: 'var(--radius-sm)',
                           border: isActive ? '1.5px solid var(--primary)' : '1px solid var(--border-subtle)',
-                          background: isActive ? '#eff6ff' : '#fff',
+                          background: isActive ? 'var(--primary-subtle)' : 'var(--bg-card)',
                           fontSize: '0.9rem'
                         }}
                       >
-                        <div>
+                        <div style={{ minWidth: 0 }}>
                           <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{p.name}</div>
                           <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
                             {p.age}y • {p.gender} • {p.bloodGroup}
                           </div>
                         </div>
-                        {isActive ? (
-                          <span style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            fontSize: '0.74rem',
-                            fontWeight: 700,
-                            padding: '4px 10px',
-                            borderRadius: '999px',
-                            background: 'var(--primary)',
-                            color: '#fff'
-                          }}>
-                            <Check size={13} />
-                            Active
-                          </span>
+
+                        {isConfirmingDelete ? (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--rose)' }}>
+                              Delete?
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteProfileId(null)}
+                              disabled={isProfileSaving}
+                              style={{
+                                padding: '4px 10px',
+                                fontSize: '0.74rem',
+                                borderRadius: 'var(--radius-sm)',
+                                border: '1px solid var(--border-subtle)',
+                                background: 'var(--bg-card)',
+                                color: 'var(--text-primary)',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteProfile(p.id)}
+                              disabled={isProfileSaving}
+                              style={{
+                                padding: '4px 10px',
+                                fontSize: '0.74rem',
+                                fontWeight: 700,
+                                borderRadius: 'var(--radius-sm)',
+                                border: '1px solid var(--rose)',
+                                background: 'var(--rose)',
+                                color: '#fff',
+                                cursor: 'pointer'
+                              }}
+                            >
+                              Yes
+                            </button>
+                          </div>
                         ) : (
-                          <button
-                            type="button"
-                            onClick={() => handleSwitchProfile(p.id)}
-                            style={{
-                              padding: '5px 12px',
-                              fontSize: '0.78rem',
-                              fontWeight: 600,
-                              borderRadius: 'var(--radius-sm)',
-                              border: '1px solid var(--border-subtle)',
-                              background: '#fff',
-                              cursor: 'pointer',
-                              color: 'var(--text-primary)'
-                            }}
-                          >
-                            Switch
-                          </button>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                            {isActive ? (
+                              <span style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                padding: '4px 9px',
+                                borderRadius: '999px',
+                                background: 'var(--primary)',
+                                color: '#fff'
+                              }}>
+                                <Check size={12} />
+                                Active
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleSwitchProfile(p.id)}
+                                style={{
+                                  padding: '5px 10px',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 600,
+                                  borderRadius: 'var(--radius-sm)',
+                                  border: '1px solid var(--border-subtle)',
+                                  background: 'var(--bg-card)',
+                                  cursor: 'pointer',
+                                  color: 'var(--text-primary)'
+                                }}
+                              >
+                                Switch
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => handleEditProfile(p)}
+                              aria-label={`Edit ${p.name}`}
+                              title="Edit profile"
+                              style={{
+                                padding: '5px',
+                                borderRadius: 'var(--radius-sm)',
+                                border: '1px solid var(--border-subtle)',
+                                background: 'var(--bg-card)',
+                                cursor: 'pointer',
+                                color: 'var(--text-secondary)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                              }}
+                            >
+                              <Pencil size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteProfileId(p.id)}
+                              disabled={!canDelete}
+                              aria-label={`Delete ${p.name}`}
+                              title={canDelete ? 'Delete profile' : 'At least one profile is required'}
+                              style={{
+                                padding: '5px',
+                                borderRadius: 'var(--radius-sm)',
+                                border: '1px solid var(--rose-border)',
+                                background: 'var(--rose-bg)',
+                                cursor: canDelete ? 'pointer' : 'not-allowed',
+                                opacity: canDelete ? 1 : 0.4,
+                                color: 'var(--rose)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                              }}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
                         )}
                       </div>
                     );
